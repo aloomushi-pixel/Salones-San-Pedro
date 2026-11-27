@@ -34,7 +34,8 @@ function main() {
       {
         systemMessage: {
           systemMessage:
-            `[AUTO-RESUME HOOK v4.1.0 — SessionStart] Candados SHA-256: ${status}. ` +
+            `[AUTO-RESUME HOOK v4.1.1 — SessionStart] Candados SHA-256: ${status}. ` +
+            `(Solo para el agente principal con herramienta 'schedule'; los subagentes deben ignorar este aviso). ` +
             `Verifica con 'manage_task' (Action: 'list') que estén activos los 2 CRONs Daemon exclusivos de Salones San Pedro Plus (sin duplicados): ` +
             `1) Loop 1 Principal (UX/CRO/SEO/GEO + SKILL SEO JRGC 202611 v3.0): CronExpression '15 9,13,17,21 * * *' (IsDaemon: true). ` +
             `2) Loop 2 Secundario (Meta-Agente Auditor de Prompts): CronExpression '0 20 1,6,11,16,21,26 * *' (IsDaemon: true). ` +
