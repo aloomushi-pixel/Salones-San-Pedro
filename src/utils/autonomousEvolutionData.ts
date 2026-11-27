@@ -22,6 +22,38 @@ export interface AutonomousEvolutionEntry {
 export const AUTONOMOUS_EVOLUTION_HISTORY: AutonomousEvolutionEntry[] = [
   {
     project_name: 'Salones San Pedro Plus (Salones Classics)',
+    version_tag: 'v2.9.4-cycle80',
+    cycle_number: 80,
+    status: 'ACTION_REQUIRED',
+    date_cdmx: '2026-11-27 17:21 CDMX',
+    title:
+      'Ciclo Autónomo #80 (ACTION_REQUIRED + Auto-Recuperación Coolify 17:15 CDMX): Contenedor Reactivado Automáticamente + Alerta Crítica por Registro DNS A Faltante en sanpedro.aionia.com.mx (Hostinger SOA 2026112703) + 36 Eventos con 0 Fricciones',
+    vectors: ['UX', 'CRO', 'SEO', 'PERF'],
+    telemetrySignal:
+      'Corte vespertino 17:15 CDMX (2026-11-27T19:29:34Z a 2026-11-27T23:16:23Z): 36 eventos humanos reales en ses_emx7a_04ikl5en (Benito Juárez CDMX CP 03220 | Mobile 448x851 | Visitante recurrente #3 | 28s activos) con 0 dead_clicks, 0 rage_clicks y 0 exit_intent sobre la interfaz recién descongestionada (-501 líneas). El monitor detectó además dos incidentes de infraestructura posteriores a las 14:42 CDMX: (1) contenedor jpgg3sovj8zh2mec0e54sfws en exited:unhealthy y (2) NXDOMAIN en ns1.dns-parking.com para sanpedro.aionia.com.mx tras edición de zona DNS hoy (SOA 2026112703).',
+    autonomousActions: [
+      'Verificación criptográfica SHA-256 íntegra (55cace178ac4d457e35e4971cf143f7f401258ea265bae6c42fec020183e01a8) y confirmación de los 2 CRONs Daemon activos (task-3735 y task-3736).',
+      'Auto-recuperación de infraestructura en Coolify: se ejecutó control(start) sobre jpgg3sovj8zh2mec0e54sfws levantando el despliegue jtryvjd6jczrcakmmb0yywfk en 72.62.162.99.',
+      'Diagnóstico DNS autoritativo en ns1.dns-parking.com (Hostinger): se confirmó que aionia.com.mx y nichos3.aionia.com.mx resuelven a 72.62.162.99 pero falta el registro A para el subdominio sanpedro; se registró QUEUE-003 y se envió alerta ejecutiva inmediata.',
+    ],
+    filesModified: [
+      '.agents/state/persistent_suggestions_queue.json',
+      'src/utils/autonomousEvolutionData.ts',
+      'AUTONOMOUS_EVOLUTION_LOG.md',
+      '.agents/state/prompt_performance_ledger.jsonl',
+    ],
+    postponedReason: null,
+    humanActionRequired:
+      'En Hostinger DNS (dominio aionia.com.mx), volver a agregar el registro Tipo A: Nombre "sanpedro" -> IP "72.62.162.99" (TTL 600).',
+    commitHash: '414884f',
+    deploymentUuid: 'jtryvjd6jczrcakmmb0yywfk',
+    nextTimerSeconds: 14400,
+    emailSent: true,
+    hypothesisNextCycle:
+      'En cuanto quede restaurado el registro DNS A sanpedro -> 72.62.162.99 en Hostinger, el tráfico público volverá a resolver de inmediato hacia el contenedor ya reactivado en Coolify.',
+  },
+  {
+    project_name: 'Salones San Pedro Plus (Salones Classics)',
     version_tag: 'v2.9.3-cycle79',
     cycle_number: 79,
     status: 'IMPLEMENTED',

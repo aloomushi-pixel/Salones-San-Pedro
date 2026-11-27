@@ -1,8 +1,19 @@
 {
   "project_name": "Salones San Pedro Plus (Salones Classics)",
-  "standard_version": "v4.0",
-  "last_updated": "2026-11-19T21:31:00Z",
+  "standard_version": "v4.1.0",
+  "last_updated": "2026-11-27T23:20:00Z",
   "items": [
+    {
+      "id": "QUEUE-003",
+      "created_at": "2026-11-27T23:18:00Z",
+      "category": "INFRAESTRUCTURA_DNS_CRITICA",
+      "level": "NIVEL_3_EXTERNO_URGENTE",
+      "status": "ACCION_HUMANA_URGENTE",
+      "title": "Restaurar registro DNS A 'sanpedro -> 72.62.162.99' en Hostinger (aionia.com.mx)",
+      "description": "En el corte 17:15 CDMX se detectó que sanpedro.aionia.com.mx devuelve NXDOMAIN en ns1.dns-parking.com (tras edición de zona SOA 2026112703 hoy), mientras nichos3.aionia.com.mx y aionia.com.mx siguen apuntando a 72.62.162.99. El contenedor en Coolify ya fue auto-reactivado (jtryvjd6jczrcakmmb0yywfk).",
+      "proposed_action": "Entrar al panel DNS de Hostinger para aionia.com.mx y crear el registro Tipo A: Nombre 'sanpedro' -> Apunta a '72.62.162.99' (TTL 600), o bien un comodín '* -> 72.62.162.99'.",
+      "human_decision": null
+    },
     {
       "id": "QUEUE-001",
       "created_at": "2026-11-08T18:00:00Z",
