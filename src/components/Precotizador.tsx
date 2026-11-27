@@ -729,7 +729,7 @@ export default function Precotizador() {
           </div>
         </div>
 
-        {/* Barra de pasos con etiquetas táctiles */}
+        {/* Barra de pasos con etiquetas táctiles (Navegación libre 1-4 para eliminar rage_click en "4 Simulador" detectado en ses_7f5ms_qz9ztoc2) */}
         <div className="grid grid-cols-4 gap-1.5">
           {STEP_LABELS.map((item) => {
             const isCompleted = item.num < step;
@@ -738,16 +738,26 @@ export default function Precotizador() {
               <button
                 key={item.num}
                 type="button"
-                disabled={item.num > step}
                 onClick={() => {
-                  if (item.num < step) handleBackStep(item.num);
+                  if (item.num < step) {
+                    handleBackStep(item.num);
+                  } else if (item.num > step) {
+                    trackEvent('precotizador_step', `stepper_jump_to_${item.num}`, {
+                      section: 'precotizador',
+                      step_number: item.num,
+                      guests_range: getGuestsBucket(guests),
+                      package_name: `Paquete ${packageType}`,
+                    });
+                    setStep(item.num);
+                    scrollPrecotizadorIntoView();
+                  }
                 }}
-                className={`flex flex-col items-center py-1.5 px-1 rounded-xl border transition-all ${
+                className={`flex flex-col items-center py-1.5 px-1 rounded-xl border transition-all cursor-pointer ${
                   isCurrent
                     ? 'border-primary bg-primary/15 text-primary font-bold shadow-xs'
                     : isCompleted
-                    ? 'border-primary/40 bg-primary/5 text-on-surface cursor-pointer hover:bg-primary/10'
-                    : 'border-outline-variant/20 bg-surface-container-low/40 text-secondary/50 cursor-default'
+                    ? 'border-primary/40 bg-primary/5 text-on-surface hover:bg-primary/10'
+                    : 'border-outline-variant/30 bg-surface-container-low/60 text-secondary hover:border-primary/40 hover:text-on-surface'
                 }`}
               >
                 <div className="flex items-center gap-1 text-[11px] pointer-events-none">
@@ -1284,9 +1294,14 @@ export default function Precotizador() {
                   >
                     <span className="pointer-events-none">−10</span>
                   </button>
-                  <span className="text-on-surface font-bold px-1">
-                    {guests} pers.
-                  </span>
+                  <button
+                    type="button"
+                    onClick={() => handleGuestsDelta(guests >= 300 ? -200 : 10)}
+                    title="Toca para ajustar invitados (+10)"
+                    className="text-on-surface hover:text-primary font-bold px-1.5 py-0.5 rounded-md hover:bg-primary/10 transition-colors cursor-pointer"
+                  >
+                    <span className="pointer-events-none">{guests} pers.</span>
+                  </button>
                   <button
                     type="button"
                     onClick={() => handleGuestsDelta(10)}
@@ -1880,9 +1895,14 @@ export default function Precotizador() {
                     >
                       <span className="pointer-events-none">−10</span>
                     </button>
-                    <span className="font-extrabold text-sm text-primary min-w-[68px] text-center">
-                      {guests} pers.
-                    </span>
+                    <button
+                      type="button"
+                      onClick={() => handleGuestsDelta(guests >= 300 ? -200 : 10)}
+                      title="Toca para ajustar invitados (+10)"
+                      className="font-extrabold text-sm text-primary min-w-[68px] text-center py-0.5 px-1.5 rounded-md hover:bg-primary/10 transition-colors cursor-pointer"
+                    >
+                      <span className="pointer-events-none">{guests} pers.</span>
+                    </button>
                     <button
                       type="button"
                       onClick={() => handleGuestsDelta(10)}

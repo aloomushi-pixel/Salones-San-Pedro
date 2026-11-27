@@ -348,10 +348,16 @@ export default function GaleriaSection() {
 
   return (
     <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
-      {/* Encabezado */}
+      {/* Encabezado (Clicable para abrir Lightbox, cumpliendo "Toca cualquier fotografía o título" y eliminando dead_galeria en ses_b31t0_wgtjm4fz) */}
       <div className="text-center mb-5">
         <h2 className="font-display-lg text-headline-md md:text-display-lg text-on-surface mt-2">
-          Nuestros Salones: Diamante y Platino
+          <button
+            type="button"
+            onClick={openLightbox}
+            className="hover:text-primary transition-colors cursor-pointer"
+          >
+            <span className="pointer-events-none">Nuestros Salones: Diamante y Platino</span>
+          </button>
         </h2>
         <p className="font-body-lg text-secondary max-w-2xl mx-auto mt-3">
           Explora cada detalle de nuestras instalaciones. Toca cualquier fotografía o título para ampliarla a pantalla completa.

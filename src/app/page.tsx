@@ -47,7 +47,19 @@ export default function Home() {
                 </h1>
 
                 <p className="font-body-lg text-base sm:text-xl md:text-2xl text-surface-variant max-w-xl drop-shadow-md leading-relaxed">
-                  Ahora puedes celebrar tu Boda, XV Años, Graduación o Evento Empresarial de <strong>100 a 300 personas</strong> en nuestros salones climatizados <strong>Diamante y Platino</strong> (Col. San Pedro el Chico, GAM) con paquetes Todo Incluido desde <strong>$530 MXN p/p</strong> y descorche libre.
+                  Ahora puedes celebrar tu Boda, XV Años, Graduación o Evento Empresarial de{' '}
+                  <a href="#precotizador" className="font-bold text-surface-container-lowest underline decoration-primary/60 underline-offset-4 hover:text-primary transition-colors">
+                    100 a 300 personas
+                  </a>{' '}
+                  en nuestros salones climatizados{' '}
+                  <a href="#galeria" className="font-bold text-surface-container-lowest underline decoration-primary/60 underline-offset-4 hover:text-primary transition-colors">
+                    Diamante y Platino
+                  </a>{' '}
+                  (Col. San Pedro el Chico, GAM) con paquetes Todo Incluido desde{' '}
+                  <a href="#precotizador" className="font-bold text-primary hover:underline underline-offset-4">
+                    $530 MXN p/p
+                  </a>{' '}
+                  y descorche libre.
                 </p>
 
                 {/* Píldoras Interactivas con Prueba Real Temprana (Test 5 Segundos SKILL SEO JRGC 202611) */}

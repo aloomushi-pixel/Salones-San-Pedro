@@ -564,20 +564,25 @@ export default function PaquetesInteractiveSection() {
                       Disponible desde 100 personas {simGuests !== 100 ? '(simular 100)' : '✓'}
                     </span>
                   </button>
-                  <div className="mt-3 space-y-1.5 text-on-surface/80 text-sm">
-                    <p>
+                  <button
+                    type="button"
+                    onClick={() => handlePreselectInCalculator('Premier')}
+                    title="Toca para personalizar Paquete Premier en el cotizador"
+                    className="mt-3 block w-full space-y-1.5 text-on-surface/80 text-sm hover:opacity-90 transition-opacity cursor-pointer"
+                  >
+                    <p className="pointer-events-none">
                       {simDayMode === 'viernes_domingo' ? 'Viernes / Dom desde' : 'Sábado Platino'}{' '}
                       <span className="font-bold text-xl text-primary">
                         ${getPackageUnitPrice(530)} p/p
                       </span>
                     </p>
-                    <div className="inline-block px-3 py-1 rounded-lg bg-primary/10 border border-primary/25 text-xs font-bold text-on-surface">
+                    <div className="inline-block px-3 py-1 rounded-lg bg-primary/10 border border-primary/25 text-xs font-bold text-on-surface pointer-events-none">
                       Total {simGuests} pers.:{' '}
                       <span className="text-primary font-extrabold">
                         {formatMXN(getPackageTotal(530, 100))} MXN
                       </span>
                     </div>
-                  </div>
+                  </button>
                 </div>
                 <div className="p-7">
                   <p className="text-[11px] font-bold text-secondary uppercase tracking-wider mb-3 flex items-center justify-between">
@@ -651,18 +656,25 @@ export default function PaquetesInteractiveSection() {
                     </span>
                   </button>
                   <div className="mt-3 space-y-1.5 text-on-surface/80 text-sm">
-                    <p>
-                      {simDayMode === 'viernes_domingo' ? 'Platino desde' : 'Sábado Platino'}{' '}
-                      <span className="font-bold text-xl text-primary">
-                        ${getPackageUnitPrice(710)} p/p
-                      </span>
-                    </p>
-                    <div className="inline-block px-3 py-1 rounded-lg bg-primary/15 border border-primary/40 text-xs font-bold text-on-surface">
-                      Total {Math.max(100, simGuests)} pers.:{' '}
-                      <span className="text-primary font-extrabold">
-                        {formatMXN(getPackageTotal(710, 100))} MXN
-                      </span>
-                    </div>
+                    <button
+                      type="button"
+                      onClick={() => handlePreselectInCalculator('Plus')}
+                      title="Toca para personalizar Paquete Plus en el cotizador"
+                      className="block w-full space-y-1.5 hover:opacity-90 transition-opacity cursor-pointer"
+                    >
+                      <p className="pointer-events-none">
+                        {simDayMode === 'viernes_domingo' ? 'Platino desde' : 'Sábado Platino'}{' '}
+                        <span className="font-bold text-xl text-primary">
+                          ${getPackageUnitPrice(710)} p/p
+                        </span>
+                      </p>
+                      <div className="inline-block px-3 py-1 rounded-lg bg-primary/15 border border-primary/40 text-xs font-bold text-on-surface pointer-events-none">
+                        Total {Math.max(100, simGuests)} pers.:{' '}
+                        <span className="text-primary font-extrabold">
+                          {formatMXN(getPackageTotal(710, 100))} MXN
+                        </span>
+                      </div>
+                    </button>
                     {simGuests < 100 && (
                       <button
                         type="button"
@@ -749,20 +761,25 @@ export default function PaquetesInteractiveSection() {
                       A partir de 100 personas {simGuests !== 100 ? '(simular 100)' : '✓'}
                     </span>
                   </button>
-                  <div className="mt-3 space-y-1.5 text-on-surface/80 text-sm">
-                    <p>
+                  <button
+                    type="button"
+                    onClick={() => handlePreselectInCalculator('All Inclusive')}
+                    title="Toca para personalizar Paquete All Inclusive en el cotizador"
+                    className="mt-3 block w-full space-y-1.5 text-on-surface/80 text-sm hover:opacity-90 transition-opacity cursor-pointer"
+                  >
+                    <p className="pointer-events-none">
                       {simDayMode === 'viernes_domingo' ? 'Platino desde' : 'Sábado Platino'}{' '}
                       <span className="font-bold text-xl text-primary">
                         ${getPackageUnitPrice(1010).toLocaleString('es-MX')} p/p
                       </span>
                     </p>
-                    <div className="inline-block px-3 py-1 rounded-lg bg-primary/10 border border-primary/25 text-xs font-bold text-on-surface">
+                    <div className="inline-block px-3 py-1 rounded-lg bg-primary/10 border border-primary/25 text-xs font-bold text-on-surface pointer-events-none">
                       Total {Math.max(100, simGuests)} pers.:{' '}
                       <span className="text-primary font-extrabold">
                         {formatMXN(getPackageTotal(1010, 100))} MXN
                       </span>
                     </div>
-                  </div>
+                  </button>
                 </div>
                 <div className="p-7">
                   <p className="text-xs font-bold text-primary uppercase mb-3 flex items-center justify-between">

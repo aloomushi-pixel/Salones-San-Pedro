@@ -22,6 +22,41 @@ export interface AutonomousEvolutionEntry {
 export const AUTONOMOUS_EVOLUTION_HISTORY: AutonomousEvolutionEntry[] = [
   {
     project_name: 'Salones San Pedro Plus (Salones Classics)',
+    version_tag: 'v2.9.2-cycle77',
+    cycle_number: 77,
+    status: 'IMPLEMENTED',
+    date_cdmx: '2026-11-27 10:00 CDMX',
+    title:
+      'Ciclo Autónomo #77 (IMPLEMENTED — Auto-Reanudación Post-Reinicio + Estándar v4.0.2 / SKILL SEO JRGC 202611): Resolución Quirúrgica de 5 Dead Clicks y 1 Rage Click tras Auditar 589 Eventos Humanos, 3 Conversiones Reales a WhatsApp ($101,000 y $53,000 MXN) y 4 Sesiones desde ChatGPT GEO',
+    vectors: ['UX', 'CRO', 'SEO', 'GEO'],
+    telemetrySignal:
+      'Auto-reanudación automática post-reinicio de servidor (2026-11-27 09:53 CDMX) y auditoría de ventana >= 2026-11-21T03:28:53Z a 2026-11-27T15:54:00Z: 589 eventos humanos reales con Score SEO 100/100, 3 conversiones reales a WhatsApp (ses_kxp5i_ewx31umg en EdoMéx por Boda 100 pers. Sábado All Inclusive $101,000 MXN + wants_tour: true; y 2 conversiones en ses_7f5ms_qz9ztoc2 en Miguel Hidalgo CDMX por Boda 100 pers. Sábado Premier $53,000 MXN + sticky_bar_exit_rescue_wa), 4 nuevas sesiones desde ChatGPT GEO (Cuauhtémoc, Xochimilco, Tecámac y Puebla) y avance en GSC ("san pedro plus" a 3 clics #5.17 y "autos para bodas df" subiendo de #9.68 a #9.06). Se detectaron exactamente 1 rage_click ("4 Simulador" deshabilitado en Precotizador) y 5 dead_clicks ("100 pers." en Precotizador, "Sábado Platino $745 p/p" en #paquetes, "Nuestros Salones: Diamante y Platino" x2 en #galeria y "100 a 300 personas" en el Hero).',
+    autonomousActions: [
+      'Auto-reanudación inmediata de los 2 Crons Diurnos (IsDaemon: true) tras el reinicio del servidor y verificación criptográfica SHA-256 íntegra (55cace178ac4d457e35e4971cf143f7f401258ea265bae6c42fec020183e01a8).',
+      'En src/components/Precotizador.tsx: se habilitó la navegación directa hacia adelante y atrás en las 4 pestañas de pasos superiores (eliminando el rage_click en "4 Simulador") y se hicieron interactivas las etiquetas "{guests} pers." en los Pasos 3 y 4.',
+      'En src/components/PaquetesInteractiveSection.tsx, src/components/GaleriaSection.tsx y src/app/page.tsx: se convirtieron en botones interactivos los bloques de precio por persona en las 3 tarjetas de #paquetes, el encabezado H2 de #galeria (abre Lightbox) y las cifras clave del subtítulo del Hero ("100 a 300 personas", "Diamante y Platino", "$530 MXN p/p").',
+    ],
+    filesModified: [
+      'src/components/Precotizador.tsx',
+      'src/components/PaquetesInteractiveSection.tsx',
+      'src/components/GaleriaSection.tsx',
+      'src/app/page.tsx',
+      '.agents/references/seo-jrgc-contexto-proyecto.md',
+      'src/utils/autonomousEvolutionData.ts',
+      'AUTONOMOUS_EVOLUTION_LOG.md',
+      '.agents/state/prompt_performance_ledger.jsonl',
+    ],
+    postponedReason: null,
+    humanActionRequired: null,
+    commitHash: 'pending-commit-cycle77',
+    deploymentUuid: 'coolify-auto-deploy-cycle77',
+    nextTimerSeconds: 11700,
+    emailSent: true,
+    hypothesisNextCycle:
+      'Eliminar el bloqueo en la pestaña "4 Simulador" y volver interactivos los textos de precio y aforo que concentraron los 5 dead_clicks mantendrá en 0 la fricción en embudo para el tráfico de fin de semana desde Google SEO y ChatGPT GEO.',
+  },
+  {
+    project_name: 'Salones San Pedro Plus (Salones Classics)',
     version_tag: 'v2.9.1-cycle76',
     cycle_number: 76,
     status: 'IMPLEMENTED',
