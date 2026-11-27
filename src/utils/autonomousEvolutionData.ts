@@ -48,8 +48,8 @@ export const AUTONOMOUS_EVOLUTION_HISTORY: AutonomousEvolutionEntry[] = [
     ],
     postponedReason: null,
     humanActionRequired: null,
-    commitHash: 'pending-commit-cycle77',
-    deploymentUuid: 'coolify-auto-deploy-cycle77',
+    commitHash: 'f4452c9',
+    deploymentUuid: 'rrx8diiwrzbhjgcmexup0cyw',
     nextTimerSeconds: 11700,
     emailSent: true,
     hypothesisNextCycle:
