@@ -1,8 +1,6 @@
 #!/usr/bin/env node
 /**
- * Hook PreInvocation v4.1.0 — Detector de Reinicio de Antigravity / Sistema Operativo en Conversaciones Activas
- * Cuando Antigravity se reinicia, envía un aviso de sistema indicando que las tareas en segundo plano se detuvieron.
- * Este hook detecta ese escenario e inyecta la instrucción determinista de reactivación inmediata.
+ * Hook PreInvocation v4.1.1 — Detector Estricto de Aviso de Reinicio de Servidor de Antigravity
  */
 const fs = require('fs');
 
@@ -18,19 +16,18 @@ function main() {
   } catch {}
 
   const lastInput = String(input.lastUserInput || '');
-  const isServerRestartNotice =
-    /background tasks have been stopped|server restart|reinicio de sistema|reinicio de antigrav/i.test(
-      lastInput
-    );
+  const isGenuineServerRestartNotice =
+    lastInput.includes('[Notice] All your background tasks have been stopped due to server restart') &&
+    Number(input.invocationNum || 0) <= 1;
 
-  if (isServerRestartNotice) {
+  if (isGenuineServerRestartNotice) {
     process.stdout.write(
       JSON.stringify({
         injectSteps: [
           {
             systemMessage: {
               systemMessage:
-                '[AUTO-RESUME HOOK v4.1.0 — Server/OS Restart Detected] Ejecuta inmediatamente manage_task(Action: "list") y vuelve a registrar sin duplicidades los 2 CRONs Daemon oficiales con schedule: (1) Loop 1 Principal "15 9,13,17,21 * * *" (IsDaemon: true) y (2) Loop 2 Secundario Meta-Auditor "0 20 1,6,11,16,21,26 * *" (IsDaemon: true).'
+                '[AUTO-RESUME HOOK v4.1.1 — Server Restart Notice] Verifica manage_task(Action: "list") y registra sin duplicidades los 2 CRONs Daemon oficiales con schedule: (1) Loop 1 Principal "15 9,13,17,21 * * *" (IsDaemon: true) y (2) Loop 2 Secundario Meta-Auditor "0 20 1,6,11,16,21,26 * *" (IsDaemon: true).'
             }
           }
         ]

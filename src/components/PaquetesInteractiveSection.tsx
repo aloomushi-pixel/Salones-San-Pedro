@@ -340,6 +340,22 @@ export default function PaquetesInteractiveSection() {
     }
   };
 
+  const inclusionList = Object.values(INCLUSION_CATALOG);
+
+  const handleStepInclusion = (delta: number) => {
+    if (!selectedInclusion) return;
+    const curIdx = inclusionList.findIndex((i) => i.id === selectedInclusion.id);
+    const nextIdx = (curIdx + delta + inclusionList.length) % inclusionList.length;
+    const nextItem = inclusionList[nextIdx];
+    setSelectedInclusion(nextItem);
+    syncWithPrecotizador(simGuests, simDayMode, nextItem.packageOrigin);
+    trackEvent('experience_interaction', `modal_paquete_nav_${nextItem.id}`, {
+      section: 'paquetes',
+      package_name: `Paquete ${nextItem.packageOrigin}`,
+      experience_title: nextItem.label,
+    });
+  };
+
   const handleOpenInclusion = (key: string) => {
     const item = INCLUSION_CATALOG[key];
     if (!item) return;
@@ -1094,14 +1110,14 @@ export default function PaquetesInteractiveSection() {
                 sizes="(max-width: 640px) 100vw, 512px"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent flex flex-col justify-between p-4">
-                <div className="flex justify-between items-center">
+                <div className="flex justify-between items-center z-20">
                   <span className="px-3 py-1 rounded-full bg-primary text-on-primary text-xs font-bold uppercase tracking-wider">
                     Incluido en Paquete {selectedInclusion.packageOrigin}
                   </span>
                   <button
                     type="button"
                     onClick={() => setSelectedInclusion(null)}
-                    className="w-9 h-9 rounded-full bg-black/60 hover:bg-black text-white flex items-center justify-center cursor-pointer"
+                    className="w-11 h-11 rounded-full bg-black/65 hover:bg-black text-white flex items-center justify-center cursor-pointer"
                     aria-label="Cerrar detalle"
                   >
                     <span data-ux-decorative="true" className="material-symbols-outlined text-lg pointer-events-none">
@@ -1109,7 +1125,30 @@ export default function PaquetesInteractiveSection() {
                     </span>
                   </button>
                 </div>
-                <h3 className="font-display-lg text-xl sm:text-2xl font-bold text-white leading-snug">
+
+                {/* Flechas ‹ / › (>=44x44px) para recorrer las inclusiones de #paquetes sin cerrar el modal (Atiende ses_6kacy_nnzm5c1z con 5 modales abiertos en CDMX) */}
+                <button
+                  type="button"
+                  onClick={() => handleStepInclusion(-1)}
+                  aria-label="Servicio incluido anterior"
+                  className="absolute left-2.5 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-black/65 hover:bg-black text-white flex items-center justify-center cursor-pointer active:scale-95 transition-transform"
+                >
+                  <span data-ux-decorative="true" className="material-symbols-outlined text-2xl pointer-events-none">
+                    chevron_left
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleStepInclusion(1)}
+                  aria-label="Siguiente servicio incluido"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-black/65 hover:bg-black text-white flex items-center justify-center cursor-pointer active:scale-95 transition-transform"
+                >
+                  <span data-ux-decorative="true" className="material-symbols-outlined text-2xl pointer-events-none">
+                    chevron_right
+                  </span>
+                </button>
+
+                <h3 className="font-display-lg text-xl sm:text-2xl font-bold text-white leading-snug pointer-events-none">
                   {selectedInclusion.title}
                 </h3>
               </div>

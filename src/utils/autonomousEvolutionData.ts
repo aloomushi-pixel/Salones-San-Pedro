@@ -22,6 +22,38 @@ export interface AutonomousEvolutionEntry {
 export const AUTONOMOUS_EVOLUTION_HISTORY: AutonomousEvolutionEntry[] = [
   {
     project_name: 'Salones San Pedro Plus (Salones Classics)',
+    version_tag: 'v2.9.3-cycle79',
+    cycle_number: 79,
+    status: 'IMPLEMENTED',
+    date_cdmx: '2026-11-27 13:20 CDMX',
+    title:
+      'Ciclo Autónomo #79 (IMPLEMENTED — Primer Corte Ejecutivo 13:15 CDMX v4.1.0): Navegación ‹ / › >=44px en el Modal de Inclusiones de #paquetes tras Auditar 126 Eventos sin Fricción (544s Activos en CDMX) + Validación en Vivo de /pricing.md',
+    vectors: ['UX', 'CRO', 'SEO', 'GEO'],
+    telemetrySignal:
+      'Primer corte ejecutivo consolidado 13:15 CDMX (>= 2026-11-27T16:10:53Z a 2026-11-27T19:17:13Z): 126 eventos humanos reales en 3 sesiones con 0 dead_clicks, 0 rage_clicks y 0 exit_intent, Score SEO 100/100 y /pricing.md respondiendo HTTP 200 (4,170 bytes). En ses_6kacy_nnzm5c1z (Cuauhtémoc CDMX CP 06740 | Desktop 1879x947 | Google Orgánico SEO | 74 eventos y 544s / 9.1 min activos), el visitante entró desde el blog (blog_cta_chip_200), comparó los 3 paquetes y abrió 5 modales seguidos en #paquetes (servicio_7h, mesa_dulces_cabina, menu_4_tiempos, prefiesta_30), teniendo que cerrar y reabrir el modal porque carecía de flechas ‹ / › y su botón de cierre medía 36x36px (<44px WCAG 2.2 AA).',
+    autonomousActions: [
+      'Verificación criptográfica SHA-256 íntegra antes y después de cambios (55cace178ac4d457e35e4971cf143f7f401258ea265bae6c42fec020183e01a8) y confirmación de los 2 CRONs Daemon activos (task-3735 y task-3736).',
+      'En src/components/PaquetesInteractiveSection.tsx: se agregaron flechas ‹ / › (44x44px) dentro del modal de inclusiones de paquetes para recorrer los 17 servicios incluidos sin cerrar el modal y se elevó el botón de cierre a 44x44px (WCAG 2.2 AA).',
+      'En .agents/scripts/pre_invocation_restart_detector.js: se afinó el detector a coincidencias estrictas del aviso de sistema de Antigravity en invocationNum <= 1 para ahorrar tokens en invocaciones subsecuentes.',
+    ],
+    filesModified: [
+      'src/components/PaquetesInteractiveSection.tsx',
+      '.agents/scripts/pre_invocation_restart_detector.js',
+      'src/utils/autonomousEvolutionData.ts',
+      'AUTONOMOUS_EVOLUTION_LOG.md',
+      '.agents/state/prompt_performance_ledger.jsonl',
+    ],
+    postponedReason: null,
+    humanActionRequired: null,
+    commitHash: 'pending-commit-cycle79',
+    deploymentUuid: 'coolify-auto-deploy-cycle79',
+    nextTimerSeconds: 14400,
+    emailSent: true,
+    hypothesisNextCycle:
+      'Permitir navegar con ‹ / › entre los 17 servicios incluidos de #paquetes mantendrá la alta inmersión (>9 min activos como en ses_6kacy_nnzm5c1z) y facilitará el salto directo al cotizador con aforo de 200 personas.',
+  },
+  {
+    project_name: 'Salones San Pedro Plus (Salones Classics)',
     version_tag: 'v4.1.0-meta3',
     cycle_number: 78,
     status: 'IMPLEMENTED',
