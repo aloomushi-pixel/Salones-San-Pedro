@@ -7,6 +7,20 @@
         "command": "node ./scripts/session_start_resume_crons.js",
         "timeout": 15
       }
+    ],
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "node ./scripts/pre_invocation_restart_detector.js",
+        "timeout": 10
+      }
+    ],
+    "Stop": [
+      {
+        "type": "command",
+        "command": "node ./scripts/stop_ensure_crons_alive.js",
+        "timeout": 10
+      }
     ]
   }
 }

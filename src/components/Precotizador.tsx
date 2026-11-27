@@ -644,7 +644,8 @@ export default function Precotizador() {
   };
 
   const handleCopyQuote = async () => {
-    const copyText = `Cotización Salones San Pedro Plus (${eventKind} • ${guests} personas)\n• Paquete ${packageType} ($${getPackagePrice()} p/p)\n• Día: ${preferredDay} (${preferredSeason})\n• Extras: ${extrasText}\n• Total Estimado: $${budget.toLocaleString('es-MX')} MXN ($${effectivePerPerson} p/p)\n• WhatsApp Directo: 66 3367 0431`;
+    const shareUrl = `https://sanpedro.aionia.com.mx/?guests=${guests}&pkg=${encodeURIComponent(packageType)}&utm_source=quote_share#precotizador`;
+    const copyText = `✨ Cotización Salones San Pedro Plus (${eventKind} • ${guests} personas)\n• Paquete ${packageType} ($${getPackagePrice()} p/p)\n• Día: ${preferredDay} (${preferredSeason})\n• Extras: ${extrasText}\n• Total Estimado: $${budget.toLocaleString('es-MX')} MXN ($${effectivePerPerson} p/p)\n🔗 Ver/ajustar esta cotización en línea: ${shareUrl}\n📍 Ubicación Google Maps (Norte 84 #6507, GAM CDMX): https://maps.app.goo.gl/oarkXjctGWr5d4J96?g_st=ac\n💬 WhatsApp Directo: https://wa.me/526633670431`;
     try {
       await navigator.clipboard.writeText(copyText);
       setCopiedQuote(true);

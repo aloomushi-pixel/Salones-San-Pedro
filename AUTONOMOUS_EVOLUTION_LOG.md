@@ -4,6 +4,24 @@ Este documento registra cada ciclo autónomo de diagnóstico telemétrico (conec
 
 ---
 
+## Meta-Auditoría #3 + Ejecución de Propuestas — `2026-11-27 10:18 CDMX` (`v4.1.0-meta3` — `IMPLEMENTED` • Evolución Integral de Prompts + Cuádruple Blindaje de Auto-Arranque + `/pricing.md` + `quote_share`)
+
+### 1. Autoperfeccionamiento de Todos los Prompts del Ecosistema (`v4.0.2` $\rightarrow$ `v4.1.0`)
+- **Verificación Criptográfica (`SHA-256`):** `[VERIFIED] 55cace178ac4d457e35e4971cf143f7f401258ea265bae6c42fec020183e01a8` verificada antes y después.
+- **Refinamiento Local y Global:**
+  - Creación de [`.agents/scripts/audit_live_telemetry_and_gsc.mjs`](file:///c:/Users/info/Documents/Desarrollo/SKILLS/Salones%20Classic/.agents/scripts/audit_live_telemetry_and_gsc.mjs) (1 solo comando compatible con `__UX_META__` `v1` y `v2` + GSC).
+  - Actualización de [`.agents/rules/reglas_autonomas_proyecto.md`](file:///c:/Users/info/Documents/Desarrollo/SKILLS/Salones%20Classic/.agents/rules/reglas_autonomas_proyecto.md) (fuera del bloque sellado), [`.agents/skills/salones-san-pedro-loops/SKILL.md`](file:///c:/Users/info/Documents/Desarrollo/SKILLS/Salones%20Classic/.agents/skills/salones-san-pedro-loops/SKILL.md), los 2 `sidecar.json` globales y evolución de [`C:\Users\info\Desktop\prompt_maestro_ecosistema_autonomo_universal.md`](file:///C:/Users/info/Desktop/prompt_maestro_ecosistema_autonomo_universal.md) a **`v4.1.0`** con respaldo previo en [`.agents/state/master_prompt_history/v4.0.2_2026-11-27_backup.md`](file:///c:/Users/info/Documents/Desarrollo/SKILLS/Salones%20Classic/.agents/state/master_prompt_history/v4.0.2_2026-11-27_backup.md).
+
+### 2. Auto-Arranque de Antigravity y de los 2 Loops tras Reinicio de Sistema o de Antigravity
+- **Nivel Sistema Operativo (Windows):** Clave `HKCU:\Software\Microsoft\Windows\CurrentVersion\Run\AntigravitySalonesSanPedro`, script en `Startup\Antigravity-Autonomous-Watchdog.cmd` (`-ForceAtBoot`) y Tarea Programada `SalonesSanPedro-Antigravity-Watchdog` (`AtLogOn` + cada `15 min`) ejecutando [`.agents/scripts/ensure_antigravity_service.ps1`](file:///c:/Users/info/Documents/Desarrollo/SKILLS/Salones%20Classic/.agents/scripts/ensure_antigravity_service.ps1) con reintento elástico de `90 s` ante actualizaciones de `Antigravity.exe`.
+- **Nivel Antigravity (`.agents/hooks.json` + Sidecars):** Triple hook activo (`SessionStart`, `PreInvocation` detector de `server restart` y `Stop` guardián de `fullyIdle === true`) que obliga a reactivar automáticamente ambos CRONs (`IsDaemon: true`) tras cualquier reinicio de sistema o de Antigravity.
+
+### 3. Propuestas Productivas Ejecutadas en Código (`/pricing.md` + `quote_share`)
+- **GEO Multi-Motor:** Creación de [`src/app/pricing.md/route.ts`](file:///c:/Users/info/Documents/Desarrollo/SKILLS/Salones%20Classic/src/app/pricing.md/route.ts) enlazado en [`src/app/llms.txt/route.ts`](file:///c:/Users/info/Documents/Desarrollo/SKILLS/Salones%20Classic/src/app/llms.txt/route.ts) y [`src/app/sitemap.ts`](file:///c:/Users/info/Documents/Desarrollo/SKILLS/Salones%20Classic/src/app/sitemap.ts).
+- **CRO / Dark-Social Attribution:** Actualización de `handleCopyQuote` en [`src/components/Precotizador.tsx`](file:///c:/Users/info/Documents/Desarrollo/SKILLS/Salones%20Classic/src/components/Precotizador.tsx) con enlace pre-llenado `?guests=N&pkg=X&utm_source=quote_share#precotizador`, Google Maps y WhatsApp directo.
+
+---
+
 ## Ciclo Autónomo #77 — `2026-11-27 10:00 CDMX` (`v2.9.2-cycle77` — `IMPLEMENTED` • Auto-Reanudación Post-Reinicio + Estándar Maestro v4.0.2 / `SKILL SEO JRGC 202611 v3.0`)
 
 ### 1. Auto-Reanudación de Servicio y Diagnóstico en Vivo (`>= 2026-11-21T03:28:53Z` a `2026-11-27T15:54:00Z`)

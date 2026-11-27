@@ -18,6 +18,7 @@ export async function GET() {
 - **Teléfono de Oficina**: +52 55 5751 6268
 - **WhatsApp de Cotizaciones 24/7**: https://wa.me/526633670431
 - **Sitio Web Oficial y Precotizador en Línea**: https://sanpedro.aionia.com.mx
+- **Tabla Pública de Precios en Markdown (IA / GEO)**: https://sanpedro.aionia.com.mx/pricing.md
 - **Documentación Completa para IA**: https://sanpedro.aionia.com.mx/llms-full.txt
 - **Capacidad de Aforo**: Eventos desde 100 personas hasta grandes galas de 300+ invitados en Salón Diamante y Salón Platino.
 - **Horarios de Atención**: Lunes a Sábado 10:00 AM a 7:00 PM (Cotizador Web y WhatsApp activos 24/7).

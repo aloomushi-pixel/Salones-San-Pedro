@@ -1,7 +1,6 @@
 #!/usr/bin/env node
 /**
- * Hook SessionStart — Reanudación Automática de los 2 CRONs tras Reinicio de SO o Actualización del IDE
- * Lee stdin (JSON de Antigravity) y emite por stdout el contrato JSON de SessionStart (injectSteps).
+ * Hook SessionStart v4.1.0 — Reanudación Automática de los 2 CRONs al Abrir Nueva Sesión
  */
 const fs = require('fs');
 const path = require('path');
@@ -35,12 +34,11 @@ function main() {
       {
         systemMessage: {
           systemMessage:
-            `[AUTO-RESUME HOOK v4.0 — SessionStart] Estado de Candados SHA-256: ${status}. ` +
-            `Si esta sesión se acaba de iniciar o reanudar tras una actualización de SO o del IDE Antigravity, ` +
-            `verifica inmediatamente con 'manage_task' (Action: 'list') que estén activos los 2 CRONs Daemon exclusivos del proyecto Salones San Pedro Plus (y ninguno redundante): ` +
-            `1) Loop 1 Principal (UX/CRO/SEO/GEO Consciente): CronExpression '15 9,13,17,21 * * *' (IsDaemon: true, ExactTiming: false). ` +
-            `2) Loop 2 Secundario (Meta-Agente Auditor de Prompts): CronExpression '0 20 1,6,11,16,21,26 * *' (IsDaemon: true, ExactTiming: false). ` +
-            `Si alguno no aparece activo en 'manage_task list', prográmalo automáticamente de inmediato con la herramienta 'schedule'.`
+            `[AUTO-RESUME HOOK v4.1.0 — SessionStart] Candados SHA-256: ${status}. ` +
+            `Verifica con 'manage_task' (Action: 'list') que estén activos los 2 CRONs Daemon exclusivos de Salones San Pedro Plus (sin duplicados): ` +
+            `1) Loop 1 Principal (UX/CRO/SEO/GEO + SKILL SEO JRGC 202611 v3.0): CronExpression '15 9,13,17,21 * * *' (IsDaemon: true). ` +
+            `2) Loop 2 Secundario (Meta-Agente Auditor de Prompts): CronExpression '0 20 1,6,11,16,21,26 * *' (IsDaemon: true). ` +
+            `Si alguno falta en 'manage_task(list)', prográmalo de inmediato con 'schedule'.`
         }
       }
     ]
