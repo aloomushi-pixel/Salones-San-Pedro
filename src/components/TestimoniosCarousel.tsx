@@ -98,12 +98,12 @@ export default function TestimoniosCarousel() {
   return (
     <div className="w-full py-8 overflow-hidden">
       {/* Title */}
-      <div className="text-center mb-12">
+      <div className="text-center mb-8">
         <h2 className="font-display-lg text-headline-md md:text-display-lg text-on-surface">
           Testimonios
         </h2>
-        <p className="font-body-lg text-secondary max-w-2xl mx-auto mt-4">
-          Descubre por qué cientos de clientes confían en Salones San Pedro Plus para sus eventos más importantes.
+        <p className="font-body-md text-secondary max-w-lg mx-auto mt-2">
+          Reseñas reales de eventos celebrados en nuestros salones.
         </p>
       </div>
 
@@ -200,17 +200,14 @@ export default function TestimoniosCarousel() {
         </div>
       </div>
 
-      {/* Puente de Conversión al Final de Testimonios (Neutraliza exit_intent detectado al 87% de scroll post-commit) */}
-      <div className="mt-10 max-w-3xl mx-auto px-4">
-        <div className="p-6 sm:p-8 rounded-3xl bg-surface-container-low border border-primary/35 shadow-lg text-center space-y-4">
-          <span className="inline-block px-3 py-1 rounded-full bg-primary/15 text-primary text-xs font-extrabold uppercase tracking-wider">
-            ✨ Más de 500 Bodas, XV Años y Graduaciones Realizadas con Éxito
-          </span>
-          <h3 className="font-display-lg text-xl sm:text-2xl font-bold text-on-surface">
-            ¿Listo para cotizar tu fecha en Salón Diamante o Salón Platino?
+      {/* Puente de Conversión al Final de Testimonios */}
+      <div className="mt-8 max-w-2xl mx-auto px-4">
+        <div className="p-5 sm:p-6 rounded-3xl bg-surface-container-low border border-primary/35 shadow-lg text-center space-y-3">
+          <h3 className="font-display-lg text-lg sm:text-xl font-bold text-on-surface">
+            ¿Listo para cotizar tu fecha en Salón Diamante o Platino?
           </h3>
-          <p className="text-xs sm:text-sm text-secondary max-w-xl mx-auto leading-relaxed">
-            Aparta tu fecha y congela los precios de este año desde <strong>$530 MXN por persona</strong> con facilidades de pago mensuales.
+          <p className="text-xs sm:text-sm text-secondary">
+            Paquetes desde <strong>$530 MXN p/p</strong> con precios congelados por contrato.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-1">
             <a
@@ -220,9 +217,9 @@ export default function TestimoniosCarousel() {
                   section: 'testimonios',
                 })
               }
-              className="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-primary text-on-primary font-bold text-xs uppercase tracking-wider shadow-md hover:scale-105 transition-transform"
+              className="w-full sm:w-auto min-h-[44px] px-6 py-3 rounded-xl bg-primary text-on-primary font-bold text-xs uppercase tracking-wider shadow-md hover:scale-105 transition-transform flex items-center justify-center"
             >
-              Calcular Mi Presupuesto Ahora ↑
+              Cotizar Ahora ↑
             </a>
             <a
               href="https://wa.me/526633670431?text=%C2%A1Hola%20Salones%20San%20Pedro!%20Vi%20las%20rese%C3%B1as%20de%20sus%20eventos%20y%20me%20gustar%C3%ADa%20agendar%20un%20recorrido%20para%20conocer%20los%20salones."
@@ -233,9 +230,9 @@ export default function TestimoniosCarousel() {
                   section: 'testimonios',
                 })
               }
-              className="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-[#25D366] text-white font-bold text-xs uppercase tracking-wider shadow-md hover:scale-105 transition-transform"
+              className="w-full sm:w-auto min-h-[44px] px-6 py-3 rounded-xl bg-[#25D366] text-white font-bold text-xs uppercase tracking-wider shadow-md hover:scale-105 transition-transform flex items-center justify-center"
             >
-              Agendar Recorrido por WhatsApp
+              Agendar Visita por WhatsApp
             </a>
           </div>
         </div>

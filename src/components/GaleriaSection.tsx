@@ -348,8 +348,8 @@ export default function GaleriaSection() {
 
   return (
     <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
-      {/* Encabezado (Clicable para abrir Lightbox, cumpliendo "Toca cualquier fotografía o título" y eliminando dead_galeria en ses_b31t0_wgtjm4fz) */}
-      <div className="text-center mb-5">
+      {/* Encabezado */}
+      <div className="text-center mb-6">
         <h2 className="font-display-lg text-headline-md md:text-display-lg text-on-surface mt-2">
           <button
             type="button"
@@ -359,62 +359,9 @@ export default function GaleriaSection() {
             <span className="pointer-events-none">Nuestros Salones: Diamante y Platino</span>
           </button>
         </h2>
-        <p className="font-body-lg text-secondary max-w-2xl mx-auto mt-3">
-          Explora cada detalle de nuestras instalaciones. Toca cualquier fotografía o título para ampliarla a pantalla completa.
+        <p className="font-body-md text-secondary max-w-lg mx-auto mt-2">
+          Toca cualquier foto para ampliarla a pantalla completa.
         </p>
-      </div>
-
-      {/* Barra Superior de Cotización Sincronizada en #galeria (Atiende precotizador_step4_to_galeria en ses_38se5_5w0muwpi y exit_from_galeria en ses_43i7f_7g2tacz4) */}
-      <div className="max-w-4xl mx-auto mb-5 p-3 rounded-2xl bg-surface-container-low border border-primary/30 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs shadow-sm">
-        <div className="text-on-surface font-medium text-center sm:text-left">
-          <span className="text-primary font-extrabold uppercase tracking-wider text-[10px] block">
-            {hasActiveDraft ? '✓ Tu cotización activa se conserva:' : 'Cotización rápida en vivo:'}
-          </span>
-          <span>
-            🎉 <strong>{syncedEventKind}</strong> • <strong>{syncedGuests} pers.</strong> ({syncedDay}) • Paquete{' '}
-            <strong>{syncedPkg}</strong>:{' '}
-            <strong className="text-primary">${syncedTotal.toLocaleString('es-MX')} MXN</strong>
-          </span>
-        </div>
-        <div className="flex items-center justify-center gap-2 shrink-0">
-          <button
-            type="button"
-            onClick={() => {
-              trackEvent('cotizar_click', `galeria_top_volver_cotizador_${activeTab}`, {
-                section: 'galeria',
-                gallery_category: canonicalCategory,
-                package_name: `Paquete ${syncedPkg}`,
-                guests_range: `${syncedGuests} personas`,
-              });
-              document.getElementById('precotizador')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }}
-            className="min-h-[38px] px-3 py-1.5 rounded-xl bg-surface-container-high hover:bg-primary hover:text-on-primary border border-outline-variant/40 text-on-surface font-bold text-[11px] uppercase tracking-wider transition-colors cursor-pointer"
-          >
-            <span className="pointer-events-none">↑ Volver al Cotizador</span>
-          </button>
-          <a
-            href={`https://wa.me/526633670431?text=${encodeURIComponent(
-              `¡Hola Salones San Pedro Plus! Vi las fotos del ${canonicalCategory} y quiero confirmar disponibilidad y agendar recorrido para mi ${syncedEventKind} de ${syncedGuests} personas en ${syncedDay} con el Paquete ${syncedPkg} ($${syncedTotal.toLocaleString('es-MX')} MXN).`
-            )}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() =>
-              trackEvent('whatsapp_click', `galeria_top_wa_${activeTab}`, {
-                section: 'galeria',
-                gallery_category: canonicalCategory,
-                package_name: `Paquete ${syncedPkg}`,
-                guests_range: `${syncedGuests} personas`,
-                event_kind: syncedEventKind,
-                preferred_day: syncedDay,
-              })
-            }
-            className="min-h-[38px] px-3.5 py-1.5 rounded-xl bg-[#25D366] hover:bg-[#1EBE5D] text-white font-extrabold text-[11px] uppercase tracking-wider flex items-center gap-1 transition-colors cursor-pointer shadow-xs"
-          >
-            <span className="pointer-events-none">
-              WhatsApp (${syncedTotal.toLocaleString('es-MX')})
-            </span>
-          </a>
-        </div>
       </div>
 
       {/* Tabs Selector */}
@@ -608,30 +555,23 @@ export default function GaleriaSection() {
           </button>
         </div>
 
-        {/* Barra de Conversión Inline bajo el Carrusel de Galería (Sincronizada con el Precotizador para convertir sesiones como ses_9pg0p_leigmtcj y ses_7v211_cjcn9adx) */}
-        <div className="mt-4 pt-4 border-t border-outline-variant/30 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <div className="text-center sm:text-left">
-            <span className="text-xs font-extrabold uppercase tracking-wider text-primary block">
-              {activeTab === 'diamante'
-                ? '✨ Salón Diamante • Ideal de 100 a 250+ Invitados (Pista LED y Techo Estrellado)'
-                : '✨ Salón Platino • Ideal de 100 a 180 Invitados (Pista LED, Mampara Shimmer y Gala)'}
-            </span>
-            <p className="text-xs text-secondary mt-0.5">
-              {hasActiveDraft ? (
-                <>
-                  Tu cotización activa:{' '}
-                  <strong className="text-on-surface">
-                    {syncedEventKind} • {syncedGuests} pers. ({syncedDay}) • Paquete {syncedPkg}: $
-                    {syncedTotal.toLocaleString('es-MX')} MXN
-                  </strong>
-                </>
-              ) : (
-                <>
-                  Paquetes Todo Incluido para <strong>{syncedGuests} personas</strong> desde{' '}
-                  <strong className="text-on-surface">$53,000 MXN ($530 p/p)</strong> en Calle Norte 84, GAM, CDMX.
-                </>
-              )}
-            </p>
+        {/* Barra Compacta de Conversión bajo el Carrusel */}
+        <div className="mt-4 pt-3.5 border-t border-outline-variant/30 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <div className="text-center sm:text-left text-xs text-secondary">
+            <strong className="text-primary">
+              {activeTab === 'diamante' ? 'Salón Diamante' : 'Salón Platino'}
+            </strong>{' '}
+            •{' '}
+            {hasActiveDraft ? (
+              <span>
+                {syncedEventKind} {syncedGuests} pers. ({syncedPkg}):{' '}
+                <strong className="text-on-surface">${syncedTotal.toLocaleString('es-MX')} MXN</strong>
+              </span>
+            ) : (
+              <span>
+                100 a 300 pers. • Desde <strong className="text-on-surface">$53,000 MXN ($530 p/p)</strong>
+              </span>
+            )}
           </div>
           <div className="flex flex-wrap items-center justify-center gap-2 w-full sm:w-auto shrink-0">
             <button

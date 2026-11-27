@@ -334,7 +334,7 @@ export default function ExperienciasCarousel() {
                 <p className="text-secondary text-sm leading-relaxed">{exp.desc}</p>
               </div>
               <div className="mt-4 pt-3 border-t border-outline-variant/25 flex items-center justify-between text-xs font-bold text-primary">
-                <span>Ver foto HD y qué paquete lo incluye</span>
+                <span>Ver detalle</span>
                 <span className="group-hover:translate-x-1 transition-transform">→</span>
               </div>
             </div>

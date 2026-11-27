@@ -17,19 +17,19 @@ interface VideoData {
 const TIKTOK_VIDEOS: VideoData[] = [
   {
     id: 1,
-    title: "Recorrido Real XV Años: Pista LED y Escalera Imperial ✨",
+    title: "Recorrido Real XV Años: Pista LED y Escalera ✨",
     views: "Video HD Real",
     caption:
-      "Recorrido real en Salones San Pedro Plus: mesa de dulces con muro shimmer, letras gigantes XV iluminadas, coctelería de bienvenida en escalera imperial, vajilla dorada y pista de baile LED infinita.",
+      "Mesa de dulces con muro shimmer, letras gigantes XV, coctelería en escalera imperial y pista LED infinita.",
     videoSrc: "/videos/evento_real_2.mp4",
     coverUrl: "/galeria/platino/platino_5.jpg",
   },
   {
     id: 2,
-    title: "Recorrido Real de Gala: Pista Infinita, Cristal y Robot 🥂",
+    title: "Recorrido Real de Gala: Cristal y Robot LED 🥂",
     views: "Video HD Real",
     caption:
-      "Conoce nuestro montaje real en piso: recepción con coctelería de bienvenida, mesas de cristal iluminadas, centros de mesa florales altos, mesa de dulces con Robot LED, cabina de DJ y pista LED infinita.",
+      "Mesas de cristal iluminadas, centros florales altos, Robot LED, cabina de DJ y pista LED infinita.",
     videoSrc: "/videos/evento_real_1.mp4",
     coverUrl: "/videos/evento_real_1_poster.jpg",
   },
@@ -37,7 +37,7 @@ const TIKTOK_VIDEOS: VideoData[] = [
     id: 3,
     title: "Montaje de Gala Especial ✨",
     views: "18.4K",
-    caption: "La magia de un montaje de gala diseñado a la perfección en Salones San Pedro Plus. Cuidamos cada detalle para hacer tu día inolvidable.",
+    caption: "Montaje de gala en Salones San Pedro Plus.",
     tiktokId: "7339402070270708998",
     coverUrl: "/galeria/diamante/diamante_1.jpg",
   },
@@ -45,7 +45,7 @@ const TIKTOK_VIDEOS: VideoData[] = [
     id: 4,
     title: "Fiesta y Pista de Baile LED 💃",
     views: "12.2K",
-    caption: "¡Luces, robótica y la pista LED encendida! Así se vive la máxima diversión en nuestros recintos. #XVAños #BodasDeGala #Party",
+    caption: "Iluminación robótica y pista LED en vivo.",
     tiktokId: "7365667181096455442",
     coverUrl: "/galeria/platino/platino_10.jpg",
   },
@@ -53,7 +53,7 @@ const TIKTOK_VIDEOS: VideoData[] = [
     id: 5,
     title: "Experiencia de Gala Boutique 🕯️",
     views: "5.7K",
-    caption: "Elegancia contemporánea y un servicio boutique excepcional para tus momentos más especiales. Vive la experiencia San Pedro.",
+    caption: "Ambientación y servicio en mesa para momentos especiales.",
     tiktokId: "7548605393782541575",
     coverUrl: "/galeria/diamante/diamante_5.jpg",
   },
@@ -61,7 +61,7 @@ const TIKTOK_VIDEOS: VideoData[] = [
     id: 6,
     title: "Entrada de Honor 👰🤵",
     views: "3.1K",
-    caption: "Un momento de ensueño: la entrada triunfal rodeada de luces y el cariño de tus seres queridos. Creamos recuerdos eternos.",
+    caption: "Entrada triunfal de novios y festejados.",
     tiktokId: "7501856695526739207",
     coverUrl: "/galeria/diamante/diamante_4.jpg",
   },
@@ -69,7 +69,7 @@ const TIKTOK_VIDEOS: VideoData[] = [
     id: 7,
     title: "Nuestro Video en TikTok ✨",
     views: "TikTok Oficial",
-    caption: "Descubre más de Salones San Pedro Plus en nuestro perfil oficial de TikTok @salones_sanpedroplus.",
+    caption: "Más eventos reales en @salones_sanpedroplus.",
     tiktokId: "7644667860891028756",
     coverUrl: "/galeria/diamante/diamante_2.jpg",
   },
@@ -406,9 +406,6 @@ export default function TikTokVideos() {
                       <h5 className={`font-display-lg text-sm font-bold truncate ${isActive ? "text-primary" : "text-on-surface"}`}>
                         {vid.title}
                       </h5>
-                      <p className="font-body-md text-xs text-secondary truncate mt-0.5">
-                        {vid.caption}
-                      </p>
                     </div>
 
                     {/* Views tag or status indicator */}

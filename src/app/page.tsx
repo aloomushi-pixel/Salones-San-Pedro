@@ -47,22 +47,22 @@ export default function Home() {
                 </h1>
 
                 <p className="font-body-lg text-base sm:text-xl md:text-2xl text-surface-variant max-w-xl drop-shadow-md leading-relaxed">
-                  Ahora puedes celebrar tu Boda, XV Años, Graduación o Evento Empresarial de{' '}
+                  Bodas, XV Años y Eventos de{' '}
                   <a href="#precotizador" className="font-bold text-surface-container-lowest underline decoration-primary/60 underline-offset-4 hover:text-primary transition-colors">
                     100 a 300 personas
                   </a>{' '}
-                  en nuestros salones climatizados{' '}
+                  en salones climatizados{' '}
                   <a href="#galeria" className="font-bold text-surface-container-lowest underline decoration-primary/60 underline-offset-4 hover:text-primary transition-colors">
                     Diamante y Platino
-                  </a>{' '}
-                  (Col. San Pedro el Chico, GAM) con paquetes Todo Incluido desde{' '}
+                  </a>
+                  , Todo Incluido desde{' '}
                   <a href="#precotizador" className="font-bold text-primary hover:underline underline-offset-4">
                     $530 MXN p/p
-                  </a>{' '}
-                  y descorche libre.
+                  </a>
+                  .
                 </p>
 
-                {/* Píldoras Interactivas con Prueba Real Temprana (Test 5 Segundos SKILL SEO JRGC 202611) */}
+                {/* Píldoras Interactivas Compactas (Claridad en 5s) */}
                 <div className="flex flex-wrap justify-center lg:justify-start gap-2 max-w-xl">
                   <TrackedLink
                     eventType="hero_click"
@@ -71,7 +71,7 @@ export default function Home() {
                     className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/65 hover:bg-primary hover:text-on-primary text-surface-container-lowest text-xs font-semibold border border-primary/40 backdrop-blur-xs transition-colors"
                   >
                     <span data-ux-decorative="true" className="text-primary font-bold">★ 4.9</span>
-                    <span>Google Maps (350+ eventos)</span>
+                    <span>Google (350+ eventos)</span>
                   </TrackedLink>
                   <TrackedLink
                     eventType="hero_click"
@@ -80,16 +80,7 @@ export default function Home() {
                     className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/55 hover:bg-primary hover:text-on-primary text-surface-container-lowest text-xs font-semibold border border-white/20 backdrop-blur-xs transition-colors"
                   >
                     <span data-ux-decorative="true" className="text-primary font-bold">✓</span>
-                    <span>100 a 300 pers. • Descorche Libre $0</span>
-                  </TrackedLink>
-                  <TrackedLink
-                    eventType="hero_click"
-                    source="badge_salones_diamante_platino"
-                    href="#galeria"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/55 hover:bg-primary hover:text-on-primary text-surface-container-lowest text-xs font-semibold border border-white/20 backdrop-blur-xs transition-colors"
-                  >
-                    <span data-ux-decorative="true" className="text-primary font-bold">✓</span>
-                    <span>Salones Diamante y Platino</span>
+                    <span>Descorche Libre $0</span>
                   </TrackedLink>
                   <TrackedLink
                     eventType="hero_click"
@@ -98,7 +89,7 @@ export default function Home() {
                     className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/55 hover:bg-primary hover:text-on-primary text-surface-container-lowest text-xs font-semibold border border-white/20 backdrop-blur-xs transition-colors"
                   >
                     <span data-ux-decorative="true" className="text-primary font-bold">📍</span>
-                    <span>Norte 84 #6507, San Pedro el Chico GAM</span>
+                    <span>Norte 84 #6507, GAM</span>
                   </TrackedLink>
                 </div>
 
@@ -145,8 +136,8 @@ export default function Home() {
               EXPERIENCIA GASTRONÓMICA
             </h2>
             <div className="w-24 h-0.5 bg-primary-container mx-auto my-4"></div>
-            <p className="font-body-lg text-secondary max-w-2xl mx-auto mb-12">
-              Elige tu menú formal de 3 o 4 tiempos servido caliente a cada mesa con vajilla de porcelana, degustación previa y tornafiesta incluida (chilaquiles o taquiza).
+            <p className="font-body-lg text-secondary max-w-xl mx-auto mb-10">
+              Menú de 3 o 4 tiempos en vajilla de porcelana, degustación previa y tornafiesta incluida.
             </p>
 
             <MenuTinderCards />
@@ -155,10 +146,10 @@ export default function Home() {
 
         {/* Sección Animación */}
         <section data-ux-section="animacion" className="py-12 md:py-16 px-margin-mobile md:px-margin-desktop bg-surface-container-high" id="animacion">
-          <div className="max-w-container-max mx-auto text-center mb-12">
+          <div className="max-w-container-max mx-auto text-center mb-10">
             <h2 className="font-display-lg text-headline-md md:text-display-lg text-on-surface mt-4">Experiencias Multi-sensoriales</h2>
-            <p className="font-body-md text-secondary max-w-3xl mx-auto mt-4 px-4">
-              Suma o incluye en tu paquete shows reales que mantienen llena la pista: Robot LED de 2.20 m, Cabina 360°, Carrito de Shots iluminado, Letras Gigantes, Mariachi en vivo y traslado en Limusina.
+            <p className="font-body-md text-secondary max-w-xl mx-auto mt-3 px-4">
+              Shows en pista, ambientación LED y traslados de gala incluidos o a elección.
             </p>
           </div>
           <ExperienciasCarousel />
@@ -174,38 +165,35 @@ export default function Home() {
 
       {/* Premium Footer */}
       <footer data-ux-section="ubicacion" className="w-full bg-[#111111] text-white border-t border-[#333333]" id="ubicacion">
-        {/* Banda Superior de Ubicación Rápida y Conversión (Visible al instante al tocar badge_ubicacion_gam en móvil como en ses_bv4a2_s3ihulvg) */}
-        <div className="max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop pt-10 pb-2">
-          <div className="rounded-2xl bg-gradient-to-r from-[#1a160c] via-[#1c1c1c] to-[#1a160c] border border-[#d4af37]/40 p-5 sm:p-6 flex flex-col lg:flex-row items-center justify-between gap-4 shadow-xl">
-            <div className="text-center lg:text-left space-y-1">
+        {/* Banda Superior Compacta de Ubicación y Conversión */}
+        <div className="max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop pt-8 pb-2">
+          <div className="rounded-2xl bg-gradient-to-r from-[#1a160c] via-[#1c1c1c] to-[#1a160c] border border-[#d4af37]/40 p-4 sm:p-5 flex flex-col lg:flex-row items-center justify-between gap-4 shadow-xl">
+            <div className="text-center lg:text-left space-y-0.5">
               <span className="text-[11px] font-extrabold uppercase tracking-widest text-[#d4af37] block">
-                📍 Norte de CDMX • Calle Norte 84 #6507, Col. San Pedro el Chico, GAM (A 10 min de Lindavista y Aragón)
+                📍 Calle Norte 84 #6507, Col. San Pedro el Chico, GAM (A 10 min de Lindavista)
               </span>
-              <h3 className="font-display-lg text-lg sm:text-xl font-bold text-white">
-                Ubicación con Valet Parking, Seguridad y 2 Salones de Gala (Diamante y Platino)
+              <h3 className="font-display-lg text-base sm:text-lg font-bold text-white">
+                Salones Diamante y Platino • Valet Parking y Seguridad Propia
               </h3>
-              <p className="text-xs sm:text-sm text-[#c4c4c4]">
-                Paquetes Todo Incluido desde <strong className="text-[#d4af37]">$530 MXN p/p</strong> (100 a 250+ invitados). Abre la ruta en Google Maps, cotiza en línea o agenda visita por WhatsApp.
-              </p>
             </div>
-            <div className="flex flex-col sm:flex-row items-center gap-2.5 w-full lg:w-auto shrink-0">
+            <div className="flex flex-col sm:flex-row items-center gap-2 w-full lg:w-auto shrink-0">
               <TrackedLink
                 eventType="footer_click"
                 source="ubicacion_top_google_maps"
                 href="https://maps.app.goo.gl/oarkXjctGWr5d4J96?g_st=ac"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full sm:w-auto px-4 py-3 rounded-xl bg-[#222222] border border-[#d4af37]/50 text-[#d4af37] hover:bg-[#d4af37] hover:text-black font-extrabold text-xs uppercase tracking-wider text-center transition-colors shadow-lg"
+                className="w-full sm:w-auto min-h-[44px] px-4 py-2.5 rounded-xl bg-[#222222] border border-[#d4af37]/50 text-[#d4af37] hover:bg-[#d4af37] hover:text-black font-extrabold text-xs uppercase tracking-wider flex items-center justify-center transition-colors shadow-lg"
               >
-                📍 Ruta en Google Maps
+                📍 Google Maps
               </TrackedLink>
               <TrackedLink
                 eventType="cotizar_click"
                 source="footer_ubicacion_ir_precotizador"
                 href="#precotizador-hero"
-                className="w-full sm:w-auto px-5 py-3 rounded-xl bg-[#d4af37] text-black font-extrabold text-xs uppercase tracking-wider text-center hover:opacity-95 transition-opacity shadow-lg"
+                className="w-full sm:w-auto min-h-[44px] px-4 py-2.5 rounded-xl bg-[#d4af37] text-black font-extrabold text-xs uppercase tracking-wider flex items-center justify-center hover:opacity-95 transition-opacity shadow-lg"
               >
-                Simular Presupuesto ↑
+                Cotizar ↑
               </TrackedLink>
               <TrackedLink
                 eventType="whatsapp_click"
@@ -213,21 +201,21 @@ export default function Home() {
                 href="https://wa.me/526633670431?text=%C2%A1Hola%20Salones%20San%20Pedro%20Plus!%20Vi%20su%20ubicaci%C3%B3n%20en%20Norte%2084%20(Gustavo%20A.%20Madero)%20y%20me%20gustar%C3%ADa%20cotizar%20mi%20evento%20o%20agendar%20una%20visita."
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full sm:w-auto px-5 py-3 rounded-xl bg-[#25D366] text-white font-extrabold text-xs uppercase tracking-wider text-center hover:opacity-95 transition-opacity shadow-lg"
+                className="w-full sm:w-auto min-h-[44px] px-4 py-2.5 rounded-xl bg-[#25D366] text-white font-extrabold text-xs uppercase tracking-wider flex items-center justify-center hover:opacity-95 transition-opacity shadow-lg"
               >
-                Agendar Visita / WhatsApp
+                WhatsApp
               </TrackedLink>
             </div>
           </div>
         </div>
 
-        <div className="max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop py-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+        <div className="max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop py-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
           
           {/* Brand & Social */}
-          <div className="flex flex-col items-center md:items-start gap-6">
+          <div className="flex flex-col items-center md:items-start gap-4">
             <Image alt="SALONES SAN PEDRO" className="h-16 w-auto object-contain brightness-0 invert" src="/logo.svg" width={160} height={64} />
-            <p className="text-[#a0a0a0] text-center md:text-left font-body-md leading-relaxed">
-              Experiencias inolvidables con la máxima elegancia y distinción para tu gran día en el norte de la Ciudad de México.
+            <p className="text-[#a0a0a0] text-center md:text-left text-sm leading-relaxed">
+              Salones de eventos de gala al norte de la Ciudad de México.
             </p>
             <div className="flex gap-4 mt-2">
               <TrackedLink eventType="footer_click" source="facebook_footer" aria-label="Facebook" className="w-10 h-10 rounded-full bg-[#222222] flex items-center justify-center hover:bg-primary hover:text-white transition-colors" href="https://www.facebook.com/salonsanpedroplus/" target="_blank" rel="noopener noreferrer">

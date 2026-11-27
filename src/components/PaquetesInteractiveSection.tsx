@@ -414,18 +414,12 @@ export default function PaquetesInteractiveSection() {
       >
         <div className="max-w-container-max mx-auto">
           {/* Encabezado de la Sección */}
-          <div className="text-center max-w-3xl mx-auto mb-8 space-y-3">
-            <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold uppercase tracking-wider">
-              <span data-ux-decorative="true" className="material-symbols-outlined text-sm">
-                touch_app
-              </span>
-              Toca cualquier servicio de la lista para ver foto y detalles
-            </span>
+          <div className="text-center max-w-2xl mx-auto mb-7 space-y-2">
             <h2 className="font-display-lg text-headline-md md:text-display-lg text-on-surface">
               Nuestros Paquetes Todo Incluido
             </h2>
-            <p className="font-body-lg text-secondary max-w-2xl mx-auto">
-              Conoce nuestras tarifas transparentes, simula al instante la inversión total según tu número de invitados y toca cada beneficio incluido para ver fotos reales.
+            <p className="font-body-md text-secondary">
+              De 100 a 300 invitados. Toca cualquier servicio de la lista para ver foto y detalle.
             </p>
           </div>
 
@@ -601,9 +595,8 @@ export default function PaquetesInteractiveSection() {
                   </button>
                 </div>
                 <div className="p-7">
-                  <p className="text-[11px] font-bold text-secondary uppercase tracking-wider mb-3 flex items-center justify-between">
-                    <span>Incluye (toca para ver foto):</span>
-                    <span className="text-primary">🔍 Interactivo</span>
+                  <p className="text-[11px] font-bold text-secondary uppercase tracking-wider mb-3">
+                    Incluye:
                   </p>
                   <ul className="space-y-2">
                     {renderInclusionButton('servicio_6h', 'text-primary-container')}
@@ -706,9 +699,8 @@ export default function PaquetesInteractiveSection() {
                   </div>
                 </div>
                 <div className="p-7">
-                  <p className="text-xs font-bold text-primary uppercase mb-3 flex items-center justify-between">
-                    <span>Incluye Premier, más:</span>
-                    <span className="text-[11px] font-semibold">🔍 Toca cada ítem</span>
+                  <p className="text-xs font-bold text-primary uppercase mb-3">
+                    Incluye Premier, más:
                   </p>
                   <ul className="space-y-2">
                     {renderInclusionButton('servicio_7h')}
@@ -798,9 +790,8 @@ export default function PaquetesInteractiveSection() {
                   </button>
                 </div>
                 <div className="p-7">
-                  <p className="text-xs font-bold text-primary uppercase mb-3 flex items-center justify-between">
-                    <span>Incluye Plus, más:</span>
-                    <span className="text-[11px] font-semibold">🔍 Toca cada ítem</span>
+                  <p className="text-xs font-bold text-primary uppercase mb-3">
+                    Incluye Plus, más:
                   </p>
                   <ul className="space-y-2">
                     {renderInclusionButton('robot_ironman')}
@@ -842,243 +833,132 @@ export default function PaquetesInteractiveSection() {
           </div>
 
           {/* =================================================================
-              FRENTE 1: BANDA DE PRUEBA SOCIAL (GOOGLE REVIEWS) + CERTEZA GEOGRÁFICA
-              Ubicada estratégicamente en el ~25-30% de scroll para neutralizar exit_intent
+              FRENTE 1: BARRA COMPACTA DE CONFIANZA Y UBICACIÓN EN GAM
           ================================================================= */}
           <div
             data-ux-section="confianza_ubicacion"
-            className="mt-14 max-w-6xl mx-auto bg-surface-container-low border border-outline-variant/40 rounded-3xl p-5 sm:p-8 shadow-xl"
+            className="mt-10 max-w-6xl mx-auto bg-surface-container-low border border-outline-variant/40 rounded-2xl p-4 sm:px-6 flex flex-col lg:flex-row items-center justify-between gap-4 shadow-md"
           >
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-              {/* Columna Izquierda: Calificación Oficial + 3 Reseñas Verificadas */}
-              <div className="lg:col-span-8 space-y-4">
-                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-outline-variant/30 pb-3">
-                  <div className="flex items-center gap-3">
-                    <div className="bg-primary/15 text-primary font-extrabold text-xl sm:text-2xl px-3.5 py-1.5 rounded-xl border border-primary/30">
-                      4.9 ★
-                    </div>
-                    <div>
-                      <h3 className="font-display-lg text-base sm:text-lg font-bold text-on-surface">
-                        Respaldo y Confianza Comprobada en Google Maps
-                      </h3>
-                      <p className="text-xs text-secondary">
-                        Más de 350 bodas, XV años y eventos empresariales realizados con éxito en el norte de CDMX
-                      </p>
-                    </div>
-                  </div>
-                  <a
-                    href="#testimonios"
-                    onClick={() =>
-                      trackEvent('testimonial_pause', 'ver_todos_testimonios_arriba', {
-                        section: 'paquetes',
-                      })
-                    }
-                    className="text-xs font-bold text-primary hover:underline flex items-center gap-1"
-                  >
-                    <span>Ver todas las reseñas</span>
-                    <span data-ux-decorative="true" className="material-symbols-outlined text-sm">
-                      arrow_downward
-                    </span>
-                  </a>
-                </div>
-
-                {/* 3 Mini-Testimonios de Alto Impacto */}
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                  <div className="bg-surface-container-lowest p-3.5 rounded-2xl border border-outline-variant/25">
-                    <div className="text-primary text-xs font-bold mb-1">★★★★★ • XV Años</div>
-                    <p className="text-xs text-secondary leading-relaxed">
-                      &ldquo;Celebramos los XV de mi hija para 150 personas en el Salón Platino con Paquete Plus. La comida caliente, el Robot LED y la limusina superaron todo.&rdquo;
-                    </p>
-                    <span className="block text-[11px] font-bold text-on-surface mt-2">
-                      — Familia Caballero (Gustavo A. Madero)
-                    </span>
-                  </div>
-
-                  <div className="bg-surface-container-lowest p-3.5 rounded-2xl border border-outline-variant/25">
-                    <div className="text-primary text-xs font-bold mb-1">★★★★★ • Boda</div>
-                    <p className="text-xs text-secondary leading-relaxed">
-                      &ldquo;El Salón Diamante luce espectacular con la pista LED y las mesas de cristal. El coordinador cuidó cada minuto para que nosotros solo disfrutáramos.&rdquo;
-                    </p>
-                    <span className="block text-[11px] font-bold text-on-surface mt-2">
-                      — Mariana y Carlos (Cuauhtémoc, CDMX)
-                    </span>
-                  </div>
-
-                  <div className="bg-surface-container-lowest p-3.5 rounded-2xl border border-outline-variant/25">
-                    <div className="text-primary text-xs font-bold mb-1">★★★★★ • Gala 200 pers.</div>
-                    <p className="text-xs text-secondary leading-relaxed">
-                      &ldquo;Excelente relación calidad-precio sin costos ocultos. Descorche libre real, estacionamiento y acceso rapidísimo desde Circuito Interior.&rdquo;
-                    </p>
-                    <span className="block text-[11px] font-bold text-on-surface mt-2">
-                      — Ing. Roberto Méndez (Miguel Hidalgo)
-                    </span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Columna Derecha: Ubicación Exacta en GAM y Botón de Mapa / Recorrido */}
-              <div className="lg:col-span-4 bg-surface-container-lowest border border-outline-variant/40 rounded-2xl p-5 flex flex-col justify-between space-y-4">
-                <TrackedLink
-                  eventType="footer_click"
-                  source="google_maps_midpage_header"
-                  href="https://maps.app.goo.gl/oarkXjctGWr5d4J96?g_st=ac"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-start gap-3 group hover:opacity-95 transition-opacity"
-                >
-                  <span
-                    data-ux-decorative="true"
-                    className="material-symbols-outlined text-2xl text-primary shrink-0 mt-0.5 pointer-events-none"
-                  >
-                    location_on
-                  </span>
-                  <div className="pointer-events-none">
-                    <span className="text-[10px] font-bold uppercase tracking-widest text-primary block">
-                      Ubicación Estratégica Norte CDMX
-                    </span>
-                    <h4 className="font-display-lg text-base font-bold text-on-surface group-hover:text-primary transition-colors">
-                      Alcaldía Gustavo A. Madero ↗
-                    </h4>
-                    <p className="text-xs text-secondary mt-1 leading-relaxed">
-                      Calle Nte 84 No. 6507, Col. San Pedro el Chico, CP 07800, CDMX. A 5 min de Eduardo Molina y Circuito Interior.
-                    </p>
-                  </div>
-                </TrackedLink>
-
-                <div className="flex flex-col sm:flex-row lg:flex-col gap-2">
-                  <TrackedLink
-                    eventType="footer_click"
-                    source="google_maps_midpage"
-                    href="https://maps.app.goo.gl/oarkXjctGWr5d4J96?g_st=ac"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-full py-2.5 px-4 rounded-xl bg-surface-container-high hover:bg-primary hover:text-on-primary text-on-surface font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 transition-colors border border-outline-variant/40"
-                  >
-                    <span data-ux-decorative="true" className="material-symbols-outlined text-base">
-                      map
-                    </span>
-                    <span>Abrir en Google Maps</span>
-                  </TrackedLink>
-
-                  <TrackedLink
-                    eventType="whatsapp_click"
-                    source="agendar_recorrido_midpage"
-                    href={`https://wa.me/526633670431?text=${encodeURIComponent(
-                      `¡Hola Salones San Pedro Plus! Vi sus paquetes para ${simGuests} personas (desde $${(
-                        simGuests * 530
-                      ).toLocaleString(
-                        'es-MX'
-                      )} MXN en Paquete Premier / $${(simGuests * 710).toLocaleString(
-                        'es-MX'
-                      )} MXN en Paquete Plus) y su ubicación en Gustavo A. Madero. Me gustaría agendar una visita para conocer los salones Diamante y Platino.`
-                    )}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-full py-2.5 px-4 min-h-[44px] rounded-xl bg-[#25D366] hover:bg-[#1EBE5D] text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 transition-colors shadow-md"
-                  >
-                    <span data-ux-decorative="true" className="material-symbols-outlined text-base">
-                      event_available
-                    </span>
-                    <span>Agendar Visita ({simGuests} Pers.) en WhatsApp</span>
-                  </TrackedLink>
-                </div>
-              </div>
+            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 text-center lg:text-left">
+              <span className="bg-primary/15 text-primary font-extrabold text-base px-3 py-1 rounded-xl border border-primary/30">
+                4.9 ★ Google
+              </span>
+              <span className="text-xs sm:text-sm text-on-surface font-medium">
+                <strong>350+ eventos</strong> • Calle Norte 84 No. 6507, Col. San Pedro el Chico, GAM, CDMX
+              </span>
+            </div>
+            <div className="flex flex-wrap items-center justify-center gap-2 w-full lg:w-auto shrink-0">
+              <TrackedLink
+                eventType="footer_click"
+                source="google_maps_midpage"
+                href="https://maps.app.goo.gl/oarkXjctGWr5d4J96?g_st=ac"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex-1 sm:flex-initial min-h-[44px] py-2 px-4 rounded-xl bg-surface-container-high hover:bg-primary hover:text-on-primary text-on-surface font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 transition-colors border border-outline-variant/40"
+              >
+                <span data-ux-decorative="true" className="material-symbols-outlined text-base">
+                  map
+                </span>
+                <span>Google Maps</span>
+              </TrackedLink>
+              <TrackedLink
+                eventType="whatsapp_click"
+                source="agendar_recorrido_midpage"
+                href={`https://wa.me/526633670431?text=${encodeURIComponent(
+                  `¡Hola Salones San Pedro Plus! Vi sus paquetes para ${simGuests} personas (desde $${(
+                    simGuests * 530
+                  ).toLocaleString(
+                    'es-MX'
+                  )} MXN en Paquete Premier / $${(simGuests * 710).toLocaleString(
+                    'es-MX'
+                  )} MXN en Paquete Plus) y su ubicación en Gustavo A. Madero. Me gustaría agendar una visita para conocer los salones Diamante y Platino.`
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex-1 sm:flex-initial min-h-[44px] py-2 px-4 rounded-xl bg-[#25D366] hover:bg-[#1EBE5D] text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 transition-colors shadow-sm"
+              >
+                <span data-ux-decorative="true" className="material-symbols-outlined text-base">
+                  event_available
+                </span>
+                <span>Agendar Visita ({simGuests} pers.)</span>
+              </TrackedLink>
             </div>
           </div>
 
           {/* =================================================================
-              FRENTE 2 (SKILL SEO JRGC 202611): AUTOCALIFICACIÓN HONESTA (FIT / NO-FIT)
-              + PLAN STORYBRAND SB7 DE 3 PASOS + REDUCCIÓN DE ANSIEDAD (JTBD)
+              FRENTE 2 (SKILL SEO JRGC 202611): AUTOCALIFICACIÓN HONESTA ESCANEABLE
           ================================================================= */}
           <div
             data-ux-section="autocalificacion_fit_nofit"
-            className="mt-8 max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-4"
+            className="mt-6 max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-4"
           >
-            {/* Columna 1: Fit (Para quién SÍ es) */}
-            <div className="bg-surface-container-lowest border border-green-500/35 rounded-2xl p-5 space-y-2.5 shadow-md">
-              <div className="flex items-center gap-2 text-green-400 font-extrabold text-xs uppercase tracking-wider">
+            {/* Columna 1: Fit */}
+            <div className="bg-surface-container-lowest border border-green-500/35 rounded-2xl p-4 space-y-2 shadow-sm">
+              <div className="flex items-center gap-1.5 text-green-400 font-extrabold text-xs uppercase tracking-wider">
                 <span data-ux-decorative="true" className="material-symbols-outlined text-base">
                   verified
                 </span>
                 <span>Este servicio ES ideal para ti si:</span>
               </div>
-              <ul className="space-y-2 text-xs text-secondary leading-relaxed">
+              <ul className="space-y-1.5 text-xs text-secondary leading-snug">
                 <li className="flex items-start gap-2">
                   <span data-ux-decorative="true" className="text-green-400 font-bold shrink-0">✓</span>
-                  <span>
-                    Planeas una <strong>Boda, XV Años, Graduación, Bautizo o Gala Empresarial de 100 a 300 personas</strong> en el norte de CDMX (Gustavo A. Madero y zonas cercanas).
-                  </span>
+                  <span>Celebras <strong>Boda, XV Años o Gala de 100 a 300 personas</strong> en CDMX.</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <span data-ux-decorative="true" className="text-green-400 font-bold shrink-0">✓</span>
-                  <span>
-                    Buscas <strong>precio Todo Incluido cerrado desde $530 MXN p/p</strong> ($53,000 MXN por 100 invitados) con banquete caliente, DJ, pista LED y coordinador en un solo contrato.
-                  </span>
+                  <span>Buscas <strong>Todo Incluido desde $530 p/p</strong> en un solo contrato.</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <span data-ux-decorative="true" className="text-green-400 font-bold shrink-0">✓</span>
-                  <span>
-                    Valoras <strong>descorche libre ($0 cargo por botella)</strong>, recepción con valet parking y salones climatizados de gala (<strong>Diamante y Platino</strong>).
-                  </span>
+                  <span>Quieres <strong>descorche libre ($0)</strong>, valet parking y salón climatizado.</span>
                 </li>
               </ul>
             </div>
 
-            {/* Columna 2: No-Fit Honesto (Efecto Pratfall — Dispara Confianza) */}
-            <div className="bg-surface-container-lowest border border-outline-variant/40 rounded-2xl p-5 space-y-2.5 shadow-md">
-              <div className="flex items-center gap-2 text-amber-400 font-extrabold text-xs uppercase tracking-wider">
+            {/* Columna 2: No-Fit Honesto */}
+            <div className="bg-surface-container-lowest border border-outline-variant/40 rounded-2xl p-4 space-y-2 shadow-sm">
+              <div className="flex items-center gap-1.5 text-amber-400 font-extrabold text-xs uppercase tracking-wider">
                 <span data-ux-decorative="true" className="material-symbols-outlined text-base">
                   info
                 </span>
                 <span>NO somos tu mejor opción si:</span>
               </div>
-              <ul className="space-y-2 text-xs text-secondary leading-relaxed">
+              <ul className="space-y-1.5 text-xs text-secondary leading-snug">
                 <li className="flex items-start gap-2">
                   <span data-ux-decorative="true" className="text-amber-400 font-bold shrink-0">•</span>
-                  <span>
-                    Buscas un <strong>jardín abierto al aire libre o terraza descubierta</strong> (nuestros salones Diamante y Platino son recintos interiores climatizados con acústica e iluminación controlada).
-                  </span>
+                  <span>Buscas <strong>jardín abierto o terraza descubierta</strong>.</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <span data-ux-decorative="true" className="text-amber-400 font-bold shrink-0">•</span>
-                  <span>
-                    Tu reunión es de <strong>menos de 100 personas</strong> (nuestros paquetes todo incluido operan a partir de un mínimo de 100 invitados o su base de $53,000 MXN).
-                  </span>
+                  <span>Tu reunión es de <strong>menos de 100 personas</strong>.</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <span data-ux-decorative="true" className="text-amber-400 font-bold shrink-0">•</span>
-                  <span>
-                    Solo deseas <strong>rentar el local vacío sin banquete ni personal</strong> (operamos con cocina, meseros, audio y seguridad propios para garantizar que todo salga a tiempo).
-                  </span>
+                  <span>Solo deseas <strong>rentar el local vacío</strong> sin banquete.</span>
                 </li>
               </ul>
             </div>
 
-            {/* Columna 3: Plan Claro en 3 Pasos (StoryBrand SB7 + Riesgo Cero junto al CTA) */}
-            <div className="bg-surface-container-low border border-primary/35 rounded-2xl p-5 flex flex-col justify-between space-y-3 shadow-md">
-              <div className="space-y-2.5">
-                <div className="flex items-center gap-2 text-primary font-extrabold text-xs uppercase tracking-wider">
+            {/* Columna 3: Plan en 3 Pasos */}
+            <div className="bg-surface-container-low border border-primary/35 rounded-2xl p-4 flex flex-col justify-between space-y-3 shadow-sm">
+              <div className="space-y-2">
+                <div className="flex items-center gap-1.5 text-primary font-extrabold text-xs uppercase tracking-wider">
                   <span data-ux-decorative="true" className="material-symbols-outlined text-base">
                     checklist
                   </span>
-                  <span>Cómo apartar tu fecha en 3 pasos:</span>
+                  <span>Aparta en 3 pasos:</span>
                 </div>
-                <ol className="space-y-2 text-xs text-on-surface leading-relaxed">
-                  <li>
-                    <strong>1. Simula tu paquete en 30 s:</strong> elige aforo (100–300 pers.), día (Viernes/Domingo con cortesía VIP o Sábado) y extras en línea.
-                  </li>
-                  <li>
-                    <strong>2. Agenda tu visita guiada:</strong> conoce en persona los Salones Diamante y Platino en Calle Norte 84 #6507, GAM (Lun–Sáb 10:00 a 19:00 hrs).
-                  </li>
-                  <li>
-                    <strong>3. Congela tu tarifa por contrato:</strong> aparta tu fecha con precio fijo por escrito, degustación de menú y cero costos ocultos.
-                  </li>
+                <ol className="space-y-1.5 text-xs text-on-surface leading-snug">
+                  <li><strong>1. Simula tu paquete</strong> (100–300 pers. y extras).</li>
+                  <li><strong>2. Visita los salones</strong> Diamante y Platino en GAM.</li>
+                  <li><strong>3. Congela tu tarifa</strong> por escrito con degustación.</li>
                 </ol>
               </div>
               <button
                 type="button"
                 onClick={() => handlePreselectInCalculator('Plus')}
-                className="w-full py-2.5 px-4 min-h-[44px] rounded-xl bg-primary text-on-primary font-extrabold text-xs uppercase tracking-wider text-center hover:opacity-95 transition-opacity cursor-pointer shadow-sm"
+                className="w-full py-2.5 px-4 min-h-[44px] rounded-xl bg-primary text-on-primary font-extrabold text-xs uppercase tracking-wider text-center hover:opacity-95 transition-opacity cursor-pointer shadow-xs"
               >
                 <span className="pointer-events-none">
                   Cotizar mi Evento ({simGuests} pers.) ↑

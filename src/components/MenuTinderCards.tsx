@@ -237,7 +237,7 @@ export default function MenuTinderCards() {
                         {card.badge}
                       </span>
                     </div>
-                    <div className="relative h-44 md:h-52 w-full rounded-xl overflow-hidden shadow-md">
+                    <div className="relative h-48 md:h-56 w-full rounded-xl overflow-hidden shadow-md">
                       <Image
                         className="object-cover saturate-[1.15] contrast-[1.05] brightness-[1.02]"
                         alt={`${card.tiempo} - ${card.title} en Salones San Pedro CDMX`}
@@ -247,9 +247,6 @@ export default function MenuTinderCards() {
                         draggable={false}
                       />
                     </div>
-                    <h4 className="font-body-md font-bold text-on-surface text-base leading-snug">
-                      {card.title}
-                    </h4>
                     <p className="font-body-md text-secondary text-xs sm:text-sm leading-relaxed">
                       {card.desc}
                     </p>
@@ -270,7 +267,7 @@ export default function MenuTinderCards() {
                       isFront ? 'opacity-100' : 'opacity-0'
                     }`}
                   >
-                    <span>Toca la tarjeta para ver el siguiente tiempo</span>
+                    <span>Siguiente tiempo</span>
                     <span className="material-symbols-outlined text-sm">swipe_right</span>
                   </div>
                 </div>

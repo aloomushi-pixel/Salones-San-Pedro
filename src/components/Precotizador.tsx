@@ -704,15 +704,10 @@ export default function Precotizador() {
 
       {/* Encabezado Compacto + Stepper Táctil Interactivo */}
       <div className="relative z-10 mb-4">
-        <div className="flex items-center justify-between mb-3">
-          <div>
-            <span className="text-[10px] font-bold uppercase tracking-widest text-primary block">
-              Simulador de Precios en Tiempo Real
-            </span>
-            <h2 className="font-display-lg text-lg sm:text-2xl font-bold text-on-surface leading-tight">
-              Precotizador de Evento
-            </h2>
-          </div>
+        <div className="flex items-center justify-between mb-2.5">
+          <h2 className="font-display-lg text-lg sm:text-2xl font-bold text-on-surface leading-tight">
+            Precotizador de Evento
+          </h2>
           <div className="flex items-center gap-1.5">
             {step > 1 && (
               <button
@@ -788,50 +783,22 @@ export default function Precotizador() {
             PASO 1: RANGOS DESANCLADOS DE AFORO + GIRO DEL EVENTO
         ================================================================= */}
         {step === 1 && (
-          <div className="animate-fade-in space-y-3.5">
-            {/* Control de Invitados Desanclado */}
-            <div className="bg-surface-container-lowest border border-outline-variant/30 rounded-2xl p-4 text-center">
-              <label className="block text-xs font-bold uppercase tracking-wider text-secondary mb-2">
-                1. Selecciona tu rango o número de invitados
+          <div className="animate-fade-in space-y-3">
+            {/* Control de Invitados Compacto */}
+            <div className="bg-surface-container-lowest border border-outline-variant/30 rounded-2xl p-3.5 text-center">
+              <label className="block text-xs font-bold uppercase tracking-wider text-secondary mb-1.5">
+                1. Invitados (100 a 300)
               </label>
 
-              {/* Botones de Rangos Claros (Base desde 100 personas) */}
-              <div className="grid grid-cols-4 gap-1.5 mb-3">
-                {GUEST_RANGE_CARDS.map((rc) => {
-                  const isRangeSelected =
-                    (rc.value === 100 && guests >= 100 && guests < 120) ||
-                    (rc.value === 120 && guests >= 120 && guests <= 140) ||
-                    (rc.value === 150 && guests >= 150 && guests < 200) ||
-                    (rc.value === 200 && guests >= 200);
-                  return (
-                    <button
-                      key={rc.label}
-                      type="button"
-                      onClick={() => applyGuestsValue(rc.value, true)}
-                      className={`py-2 px-1.5 rounded-xl border text-center transition-all cursor-pointer ${
-                        isRangeSelected
-                          ? 'border-primary bg-primary/15 text-primary font-bold shadow-xs'
-                          : 'border-outline-variant/30 bg-surface-container-low text-on-surface hover:border-primary/40'
-                      }`}
-                    >
-                      <div className="text-xs font-extrabold pointer-events-none">{rc.label}</div>
-                      <div className="text-[10px] text-secondary truncate pointer-events-none">
-                        {rc.sub}
-                      </div>
-                    </button>
-                  );
-                })}
-              </div>
-
               {/* Botones grandes [-10] Número [+10] sin latencia */}
-              <div className="flex items-center justify-between max-w-xs mx-auto gap-3 my-2">
+              <div className="flex items-center justify-between max-w-xs mx-auto gap-3 my-1.5">
                 <button
                   type="button"
                   data-ux-stepper="true"
                   onClick={() => handleGuestsDelta(-10)}
                   disabled={guests <= 100}
                   aria-label="Restar 10 invitados"
-                  className="w-12 h-12 rounded-2xl bg-surface-container-high hover:bg-primary hover:text-on-primary active:scale-90 disabled:opacity-30 font-bold text-lg flex items-center justify-center transition-transform border border-outline-variant/40 cursor-pointer shrink-0 select-none"
+                  className="w-11 h-11 rounded-2xl bg-surface-container-high hover:bg-primary hover:text-on-primary active:scale-90 disabled:opacity-30 font-bold text-base flex items-center justify-center transition-transform border border-outline-variant/40 cursor-pointer shrink-0 select-none"
                 >
                   <span className="pointer-events-none">−10</span>
                 </button>
@@ -856,39 +823,9 @@ export default function Precotizador() {
                     title="Toca para ajustar o escribe tu número de invitados (100 a 300)"
                     className="w-28 text-center text-4xl sm:text-5xl font-bold text-primary font-display-lg leading-none bg-transparent border-b border-dashed border-primary/40 focus:border-primary focus:outline-none cursor-pointer"
                   />
-                  <span className="text-xs text-secondary font-medium mt-1 pointer-events-none">
-                    {guests === 100
-                      ? 'invitados (mínimo de paquete)'
-                      : guests === 300
-                      ? 'invitados (capacidad máxima 300)'
-                      : 'invitados (toca para ajustar)'}
+                  <span className="text-[11px] text-secondary font-medium mt-0.5 pointer-events-none">
+                    invitados
                   </span>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      const nextPkg = packageType === 'Premier' ? 'Plus' : 'Premier';
-                      setPackageType(nextPkg);
-                      trackEvent(
-                        'precotizador_step',
-                        `step1_badge_toggle_${nextPkg.toLowerCase()}`,
-                        {
-                          section: 'precotizador',
-                          step_number: 1,
-                          guests_range: getGuestsBucket(guests),
-                          package_name: `Paquete ${nextPkg}`,
-                          extra: {
-                            exact_guests: guests,
-                            estimated_budget: guests * (nextPkg === 'Premier' ? 530 : 710),
-                          },
-                        }
-                      );
-                    }}
-                    className="mt-1.5 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-primary/15 hover:bg-primary/25 border border-primary/30 text-[11px] font-bold text-primary transition-colors cursor-pointer"
-                  >
-                    <span className="pointer-events-none">
-                      {`Premier $${(guests * 530).toLocaleString('es-MX')} • Plus ⭐ $${(guests * 710).toLocaleString('es-MX')}`}
-                    </span>
-                  </button>
                 </div>
 
                 <button
@@ -897,14 +834,14 @@ export default function Precotizador() {
                   onClick={() => handleGuestsDelta(10)}
                   disabled={guests >= 300}
                   aria-label="Sumar 10 invitados"
-                  className="w-12 h-12 rounded-2xl bg-surface-container-high hover:bg-primary hover:text-on-primary active:scale-90 disabled:opacity-30 font-bold text-lg flex items-center justify-center transition-transform border border-outline-variant/40 cursor-pointer shrink-0 select-none"
+                  className="w-11 h-11 rounded-2xl bg-surface-container-high hover:bg-primary hover:text-on-primary active:scale-90 disabled:opacity-30 font-bold text-base flex items-center justify-center transition-transform border border-outline-variant/40 cursor-pointer shrink-0 select-none"
                 >
                   <span className="pointer-events-none">+10</span>
                 </button>
               </div>
 
               {/* Chips de selección rápida */}
-              <div className="flex flex-wrap justify-center gap-1 my-2.5">
+              <div className="flex flex-wrap justify-center gap-1 my-2">
                 {QUICK_GUEST_PRESETS.map((preset) => {
                   const isActive = guests === preset;
                   return (
@@ -924,7 +861,7 @@ export default function Precotizador() {
                 })}
               </div>
 
-              {/* Slider táctil grueso (100 a 300 personas en paridad 1:1 con Schema y Hero) */}
+              {/* Slider táctil (100 a 300 personas) */}
               <input
                 type="range"
                 min="100"
@@ -934,11 +871,11 @@ export default function Precotizador() {
                 onChange={(e) => applyGuestsValue(Number(e.target.value), false)}
                 onMouseUp={() => applyGuestsValue(guests, true)}
                 onTouchEnd={() => applyGuestsValue(guests, true)}
-                className="w-full h-2.5 bg-outline-variant/40 rounded-lg appearance-none cursor-pointer accent-primary mt-1"
+                className="w-full h-2.5 bg-outline-variant/40 rounded-lg appearance-none cursor-pointer accent-primary mt-0.5"
               />
 
-              {/* Comparador Interactivo en Vivo de los 3 Paquetes para el Aforo Seleccionado */}
-              <div className="mt-3 grid grid-cols-3 gap-1.5">
+              {/* Comparador Interactivo en Vivo de los 3 Paquetes */}
+              <div className="mt-2.5 grid grid-cols-3 gap-1.5">
                 {PACKAGES.map((pkg) => {
                   const isPkgActive = packageType === pkg.id;
                   const totalForGuests = guests * pkg.price;
@@ -980,62 +917,18 @@ export default function Precotizador() {
                 })}
               </div>
 
-              {/* Resumen instantáneo de inclusiones + Píldora Evento 1-Tap + CTA Above-the-Fold >=44px (Atiende ses_o5ns7_shl582ej en GAM 392x732) */}
-              <div className="mt-2.5 p-2.5 rounded-xl bg-primary/10 border border-primary/30 flex flex-col gap-2 text-left">
-                <div className="flex items-start justify-between gap-2 text-[11px] text-on-surface leading-snug">
-                  <div>
-                    <strong className="text-primary block">
-                      Paquete {packageType} (${(guests * getPackagePrice()).toLocaleString('es-MX')} MXN por {guests} pers.):
-                    </strong>
-                    <span className="text-secondary">
-                      {(PACKAGES.find((p) => p.id === packageType)?.features || []).join(' • ')}
-                    </span>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      const nextIdx =
-                        (EVENT_KINDS.findIndex((ek) => ek.id === eventKind) + 1) %
-                        EVENT_KINDS.length;
-                      setEventKind(EVENT_KINDS[nextIdx].id);
-                    }}
-                    className="shrink-0 px-2 py-1 rounded-lg bg-surface-container-lowest border border-outline-variant/40 text-[10px] font-bold text-on-surface hover:border-primary cursor-pointer"
-                    title="Toca para cambiar tipo de evento"
-                  >
-                    <span className="pointer-events-none">{eventKind} ↻</span>
-                  </button>
-                </div>
-                <div className="grid grid-cols-2 gap-1.5">
-                  <button
-                    type="button"
-                    onClick={handleStep1Next}
-                    className="min-h-[44px] px-2.5 py-2 rounded-xl bg-primary text-on-primary font-extrabold text-[11px] uppercase tracking-wider hover:opacity-95 transition-opacity cursor-pointer text-center flex items-center justify-center shadow-xs"
-                  >
-                    <span className="pointer-events-none">
-                      Elegir Día y Extras →
-                    </span>
-                  </button>
-                  <a
-                    href={whatsappUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={handleWhatsApp}
-                    className="min-h-[44px] px-2.5 py-2 rounded-xl bg-[#25D366] hover:bg-[#1EBE5D] text-white font-extrabold text-[11px] uppercase tracking-wider transition-colors cursor-pointer text-center flex items-center justify-center gap-1 shadow-xs"
-                  >
-                    <span className="pointer-events-none">
-                      WhatsApp (${(guests * getPackagePrice()).toLocaleString('es-MX')})
-                    </span>
-                  </a>
-                </div>
+              <div className="mt-2 text-[11px] text-secondary truncate">
+                <strong className="text-primary">{packageType}:</strong>{' '}
+                {(PACKAGES.find((p) => p.id === packageType)?.features || []).join(' • ')}
               </div>
             </div>
 
             {/* Giro del Evento */}
-            <div className="bg-surface-container-lowest border border-outline-variant/30 rounded-2xl p-4">
-              <label className="block text-xs font-bold uppercase tracking-wider text-secondary mb-2.5 text-center sm:text-left">
-                2. ¿Qué tipo de evento celebras?
+            <div className="bg-surface-container-lowest border border-outline-variant/30 rounded-2xl p-3.5">
+              <label className="block text-xs font-bold uppercase tracking-wider text-secondary mb-2 text-center sm:text-left">
+                2. Tipo de evento
               </label>
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5">
                 {EVENT_KINDS.map((ev) => {
                   const active = eventKind === ev.id;
                   return (
@@ -1043,7 +936,7 @@ export default function Precotizador() {
                       key={ev.id}
                       type="button"
                       onClick={() => setEventKind(ev.id)}
-                      className={`flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl border text-xs font-bold transition-all cursor-pointer min-h-[44px] ${
+                      className={`flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-xl border text-xs font-bold transition-all cursor-pointer min-h-[44px] ${
                         active
                           ? 'border-primary bg-primary text-on-primary shadow-sm'
                           : 'border-outline-variant/30 bg-surface-container-low text-on-surface hover:border-primary/40'
@@ -1059,19 +952,29 @@ export default function Precotizador() {
               </div>
             </div>
 
-            {/* Botón de Avance */}
-            <button
-              type="button"
-              onClick={handleStep1Next}
-              className="w-full min-h-[50px] bg-primary text-on-primary font-bold py-3.5 px-6 rounded-2xl hover:opacity-95 active:scale-[0.99] transition-all uppercase tracking-wider text-xs sm:text-sm shadow-lg flex items-center justify-center gap-2 cursor-pointer"
-            >
-              <span className="pointer-events-none">
-                Siguiente: Día y Beneficios ({packageType} ${(guests * getPackagePrice()).toLocaleString('es-MX')})
-              </span>
-              <span data-ux-decorative="true" className="material-symbols-outlined text-lg pointer-events-none">
-                arrow_forward
-              </span>
-            </button>
+            {/* Acción Única Limpia en Paso 1 (>=44px) */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <button
+                type="button"
+                onClick={handleStep1Next}
+                className="min-h-[48px] bg-primary text-on-primary font-bold py-3 px-4 rounded-2xl hover:opacity-95 active:scale-[0.99] transition-all uppercase tracking-wider text-xs shadow-lg flex items-center justify-center gap-1.5 cursor-pointer"
+              >
+                <span className="pointer-events-none">
+                  Elegir Día y Extras →
+                </span>
+              </button>
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={handleWhatsApp}
+                className="min-h-[48px] bg-[#25D366] hover:bg-[#1EBE5D] text-white font-bold py-3 px-4 rounded-2xl transition-colors uppercase tracking-wider text-xs shadow-lg flex items-center justify-center gap-1.5 cursor-pointer"
+              >
+                <span className="pointer-events-none">
+                  WhatsApp (${(guests * getPackagePrice()).toLocaleString('es-MX')})
+                </span>
+              </a>
+            </div>
           </div>
         )}
 
@@ -1131,8 +1034,8 @@ export default function Precotizador() {
               </div>
             </div>
             <div className="bg-surface-container-lowest border border-outline-variant/30 rounded-2xl p-4">
-              <label className="block text-xs font-bold uppercase tracking-wider text-secondary mb-2.5">
-                ¿Qué día de la semana prefieres?
+              <label className="block text-xs font-bold uppercase tracking-wider text-secondary mb-2">
+                Día del evento
               </label>
               <div className="grid grid-cols-2 gap-2.5">
                 {PREFERRED_DAYS.map((d) => {
@@ -1142,7 +1045,7 @@ export default function Precotizador() {
                       key={d.id}
                       type="button"
                       onClick={() => setPreferredDay(d.id)}
-                      className={`p-3 rounded-xl border text-left transition-all cursor-pointer flex items-start gap-2.5 min-h-[62px] ${
+                      className={`p-3 rounded-xl border text-left transition-all cursor-pointer flex items-start gap-2.5 min-h-[58px] ${
                         active
                           ? 'border-primary bg-primary/15 text-primary shadow-xs'
                           : 'border-outline-variant/30 bg-surface-container-low text-on-surface hover:border-primary/40'
@@ -1159,31 +1062,24 @@ export default function Precotizador() {
                         <div className="text-[10px] font-bold text-primary leading-tight mt-0.5">
                           {d.badge}
                         </div>
-                        <div className="text-[10px] text-secondary leading-tight mt-0.5">
-                          {d.benefit}
-                        </div>
                       </div>
                     </button>
                   );
                 })}
               </div>
 
-              {/* Banner persuasivo para descongestionar Sábado hacia Viernes/Domingo (Resuelve dead_click en strong detectado en ses_5xwq7_zc0z3yh4) */}
               {preferredDay === 'Sábado' ? (
                 <div
                   data-interactive="true"
-                  className="mt-3 p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-[11px] text-on-surface flex flex-col sm:flex-row sm:items-center justify-between gap-2"
+                  className="mt-2.5 p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-[11px] text-on-surface flex flex-col sm:flex-row sm:items-center justify-between gap-2"
                 >
                   <button
                     type="button"
                     onClick={() => setPreferredDay('Domingo')}
                     className="text-left cursor-pointer hover:opacity-90 transition-opacity"
                   >
-                    <strong className="text-amber-400 block pointer-events-none">
-                      💡 ¿Buscas el mejor precio o beneficio adicional?
-                    </strong>
                     <span className="pointer-events-none">
-                      En <strong className="pointer-events-none">Viernes o Domingo</strong> aseguras la <strong className="pointer-events-none">Tarifa Preferencial</strong> más baja y recibes <strong className="pointer-events-none">1 Cortesía VIP sin cargo</strong> (Letras Gigantes o Recepción con Coctelería).
+                      🎁 <strong className="text-amber-400 pointer-events-none">Viernes o Domingo:</strong> Tarifa Preferencial + 1 Cortesía VIP.
                     </span>
                   </button>
                   <div className="flex gap-1.5 shrink-0">
@@ -1192,7 +1088,7 @@ export default function Precotizador() {
                       onClick={() => setPreferredDay('Viernes')}
                       className="px-2.5 py-1.5 min-h-[36px] rounded-lg bg-primary text-on-primary font-bold text-[10px] cursor-pointer"
                     >
-                      <span className="pointer-events-none">Elegir Viernes 🎁</span>
+                      <span className="pointer-events-none">Viernes 🎁</span>
                     </button>
                     <button
                       type="button"
@@ -1208,10 +1104,10 @@ export default function Precotizador() {
                   type="button"
                   data-interactive="true"
                   onClick={handleStep2Next}
-                  className="mt-3 w-full p-2.5 rounded-xl bg-green-500/10 hover:bg-green-500/15 border border-green-500/30 text-[11px] text-green-400 font-medium text-left flex items-center justify-between gap-2 transition-colors cursor-pointer"
+                  className="mt-2.5 w-full p-2.5 rounded-xl bg-green-500/10 hover:bg-green-500/15 border border-green-500/30 text-[11px] text-green-400 font-medium text-left flex items-center justify-between gap-2 transition-colors cursor-pointer"
                 >
                   <span className="pointer-events-none">
-                    🎉 <strong className="pointer-events-none">Beneficio {preferredDay} Activo:</strong> Tu cotización incluye Tarifa Preferencial garantizada + Cortesía Especial al reservar.
+                    🎉 <strong className="pointer-events-none">{preferredDay}:</strong> Tarifa Preferencial + Cortesía VIP activa.
                   </span>
                   <span className="text-[10px] font-bold underline shrink-0 pointer-events-none">
                     Continuar →
@@ -1222,8 +1118,8 @@ export default function Precotizador() {
 
             {/* Selección de Temporada */}
             <div className="bg-surface-container-lowest border border-outline-variant/30 rounded-2xl p-4">
-              <label className="block text-xs font-bold uppercase tracking-wider text-secondary mb-2.5">
-                ¿En qué temporada o fecha aproximada planeas tu evento?
+              <label className="block text-xs font-bold uppercase tracking-wider text-secondary mb-2">
+                Temporada aproximada
               </label>
               <div className="grid grid-cols-2 gap-2">
                 {SEASONS.map((s) => {
@@ -1521,8 +1417,8 @@ export default function Precotizador() {
                     </div>
 
                     {isSelected && isAvailable && (
-                      <div className="mt-2 pl-7 pointer-events-none flex items-center justify-between text-[11px] font-extrabold text-primary">
-                        <span>✓ Paquete seleccionado • Toca de nuevo para ver tu cotización →</span>
+                      <div className="mt-1.5 pl-7 pointer-events-none text-[11px] font-extrabold text-primary">
+                        <span>✓ Seleccionado</span>
                       </div>
                     )}
                   </button>
@@ -1530,67 +1426,12 @@ export default function Precotizador() {
               })}
             </div>
 
-            {/* Doble Acción Directa en Paso 3: Simulador Paso 4 o WhatsApp Directo (Evita abandono en Paso 3 como ses_oavh8_u9qkge30) */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              <button
-                type="button"
-                onClick={handleStep3Next}
-                className="w-full min-h-[46px] bg-primary text-on-primary font-bold py-3 px-4 rounded-2xl hover:opacity-95 active:scale-[0.99] transition-all uppercase tracking-wider text-xs shadow-md flex items-center justify-center gap-1.5 cursor-pointer"
-              >
-                <span data-ux-decorative="true" className="material-symbols-outlined text-base pointer-events-none">
-                  calculate
-                </span>
-                <span className="pointer-events-none">
-                  Desglose {packageType} (${budget.toLocaleString('es-MX')}) →
-                </span>
-              </button>
-              <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={handleWhatsApp}
-                className="w-full min-h-[46px] bg-[#25D366] text-white font-bold py-3 px-4 rounded-2xl hover:bg-[#1EBE5D] active:scale-[0.99] transition-all uppercase tracking-wider text-xs shadow-md flex items-center justify-center gap-1.5 cursor-pointer"
-              >
-                <span data-ux-decorative="true" className="material-symbols-outlined text-base pointer-events-none">
-                  forum
-                </span>
-                <span className="pointer-events-none">
-                  WhatsApp Directo (${budget.toLocaleString('es-MX')})
-                </span>
-              </a>
-            </div>
-
-            {/* Puente Directo a la Galería desde Paso 3 conservando la cotización (Atiende ses_9pg0p_leigmtcj que recargó la página para ir a #galeria) */}
-            <button
-              type="button"
-              onClick={() => {
-                trackEvent('gallery_interaction', 'precotizador_step3_to_galeria', {
-                  section: 'precotizador',
-                  step_number: 3,
-                  guests_range: getGuestsBucket(guests),
-                  package_name: `Paquete ${packageType}`,
-                  event_kind: eventKind,
-                  preferred_day: preferredDay,
-                  extra: { exact_guests: guests, estimated_budget: budget },
-                });
-                document.getElementById('galeria')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-              }}
-              className="w-full py-2 px-3 rounded-xl bg-surface-container-lowest hover:bg-surface-container-high border border-outline-variant/40 text-xs font-bold text-on-surface flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
-            >
-              <span data-ux-decorative="true" className="material-symbols-outlined text-primary text-base pointer-events-none">
-                photo_library
-              </span>
-              <span className="pointer-events-none">
-                Ver fotos de Salones Diamante y Platino (tu cotización se guarda) ↓
-              </span>
-            </button>
-
-            {/* NUEVO FRENTE 4.2: COMBO FIESTA VIP (Limusina + Carrito de Shots + Letras Gigantes) */}
+            {/* COMBO FIESTA VIP (Limusina + Carrito de Shots + Letras Gigantes) */}
             {packageType !== 'All Inclusive' && (
               <button
                 type="button"
                 onClick={handleToggleComboVip}
-                className={`w-full text-left p-3.5 rounded-2xl border-2 transition-all cursor-pointer ${
+                className={`w-full text-left p-3 rounded-2xl border-2 transition-all cursor-pointer ${
                   comboVipActive
                     ? 'border-primary bg-primary/15 shadow-md'
                     : 'border-primary/40 bg-primary/5 hover:border-primary'
@@ -1607,14 +1448,14 @@ export default function Precotizador() {
                     <div>
                       <div className="flex items-center gap-1.5 flex-wrap">
                         <span className="text-xs sm:text-sm font-extrabold text-on-surface">
-                          🔥 Combo Fiesta VIP (Los 3 Favoritos)
+                          🔥 Combo Fiesta VIP
                         </span>
                         <span className="text-[10px] font-bold bg-primary text-on-primary px-2 py-0.5 rounded-full">
-                          Ahorra 20%
+                          −20%
                         </span>
                       </div>
                       <p className="text-[11px] text-secondary mt-0.5">
-                        Incluye: <strong>Servicio de Limusina</strong> + <strong>Carrito de Shots LED</strong> + <strong>Letras Gigantes</strong>
+                        Limusina + Carrito de Shots + Letras Gigantes
                       </p>
                     </div>
                   </div>
@@ -1630,10 +1471,10 @@ export default function Precotizador() {
               </button>
             )}
 
-            {/* Selección de Extras Individuales (100% <button> con hijos pointer-events-none) */}
-            <div className="bg-surface-container-lowest border border-outline-variant/30 rounded-2xl p-3.5">
+            {/* Selección de Extras Individuales */}
+            <div className="bg-surface-container-lowest border border-outline-variant/30 rounded-2xl p-3">
               <label className="block text-[11px] font-bold uppercase tracking-wider text-secondary mb-2">
-                2. O personaliza tus Servicios Extra individuales:
+                2. Extras opcionales:
               </label>
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5">
                 {EXTRAS.map((extra) => {
@@ -1859,32 +1700,8 @@ export default function Precotizador() {
                 </div>
               )}
 
-              {/* SIMULADOR EN VIVO EN EL PASO 4 (Evita que el usuario tenga que regresar al Paso 1 o 2 para probar otro aforo, día, tipo de evento o temporada) */}
-              <div className="mt-3 p-3 rounded-xl bg-surface-container-high/50 border border-outline-variant/30 text-left space-y-2.5">
-                <button
-                  type="button"
-                  onClick={() => {
-                    const currentIndex = EVENT_KINDS.findIndex((ek) => ek.id === eventKind);
-                    const nextIndex = (currentIndex + 1) % EVENT_KINDS.length;
-                    const nextKind = EVENT_KINDS[nextIndex]?.id || 'XV Años';
-                    setEventKind(nextKind);
-                    trackEvent('precotizador_step', 'step_4_toggle_event_kind', {
-                      section: 'precotizador',
-                      step_number: 4,
-                      event_kind: nextKind,
-                      guests_range: getGuestsBucket(guests),
-                      package_name: `Paquete ${packageType}`,
-                    });
-                  }}
-                  className="w-full text-[11px] font-bold uppercase tracking-wider text-primary flex items-center justify-between gap-2 py-1 px-2 -mx-1 rounded-lg hover:bg-primary/10 transition-colors cursor-pointer"
-                >
-                  <span className="pointer-events-none">⚡ Ajusta tu simulación en vivo sin salir:</span>
-                  <span className="text-[10px] text-on-surface bg-surface-container-lowest border border-outline-variant/40 px-2 py-0.5 rounded-md font-bold pointer-events-none">
-                    {eventKind} ↻
-                  </span>
-                </button>
-
-                {/* 1. Simulador rápido de Invitados */}
+              {/* SIMULADOR RÁPIDO COMPACTO EN PASO 4 */}
+              <div className="mt-3 p-3 rounded-xl bg-surface-container-high/50 border border-outline-variant/30 text-left space-y-2">
                 <div className="flex items-center justify-between gap-2 bg-surface-container-lowest px-3 py-1.5 rounded-xl border border-outline-variant/20">
                   <span className="text-xs font-semibold text-on-surface">Invitados:</span>
                   <div className="flex items-center gap-2">
@@ -1915,52 +1732,6 @@ export default function Precotizador() {
                   </div>
                 </div>
 
-                {/* 2. Simulador rápido de Día (Sábado vs Viernes/Domingo con beneficio) */}
-                <div className="grid grid-cols-4 gap-1">
-                  {PREFERRED_DAYS.map((d) => {
-                    const isDaySelected = preferredDay === d.id;
-                    return (
-                      <button
-                        key={d.id}
-                        type="button"
-                        onClick={() => setPreferredDay(d.id)}
-                        className={`py-1.5 px-1 rounded-lg border text-[10px] font-bold transition-all cursor-pointer ${
-                          isDaySelected
-                            ? 'border-primary bg-primary text-on-primary'
-                            : 'border-outline-variant/30 bg-surface-container-lowest text-secondary hover:text-on-surface'
-                        }`}
-                      >
-                        <span className="pointer-events-none block truncate">
-                          {d.id === 'Entre Semana' ? 'Lun–Jue' : d.label}
-                          {d.hasBonus ? ' 🎁' : ''}
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
-
-                {/* 3. Simulador rápido de Temporada (Evita back_from_4_to_2) */}
-                <div className="grid grid-cols-3 gap-1">
-                  {SEASONS.slice(0, 6).map((s) => {
-                    const isSeasonSelected = preferredSeason === s.id;
-                    return (
-                      <button
-                        key={s.id}
-                        type="button"
-                        onClick={() => setPreferredSeason(s.id)}
-                        className={`py-1 px-1.5 rounded-lg border text-[10px] font-bold transition-all cursor-pointer ${
-                          isSeasonSelected
-                            ? 'border-primary/70 bg-primary/15 text-primary'
-                            : 'border-outline-variant/30 bg-surface-container-lowest text-secondary hover:text-on-surface'
-                        }`}
-                      >
-                        <span className="pointer-events-none block truncate">{s.label}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-
-                {/* 4. Simulador rápido de Paquete */}
                 <div className="grid grid-cols-3 gap-1">
                   {PACKAGES.map((pkg) => {
                     const isPkgAvail = guests >= pkg.minGuests;
@@ -1990,11 +1761,10 @@ export default function Precotizador() {
                   })}
                 </div>
 
-                {/* 5. Simulador rápido de Extras y Combo Fiesta VIP en Paso 4 (Con precios visibles + barra de total inferior para evitar back_from_4_to_3 en móvil detectado en ses_2musk_hk0i6ms6) */}
                 {packageType !== 'All Inclusive' && (
                   <div className="pt-1.5 border-t border-outline-variant/25 space-y-1.5">
                     <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-secondary">
-                      <span>✨ Sumar o quitar extras en vivo:</span>
+                      <span>Extras:</span>
                       <button
                         type="button"
                         onClick={() => {
@@ -2050,18 +1820,14 @@ export default function Precotizador() {
                   </div>
                 )}
 
-                {/* Barra compacta de Total Actualizado + 1-Tap WhatsApp al fondo del simulador de Paso 4 (Evita que el usuario móvil 390x699 tenga que hacer scroll arriba o regresar al Paso 3 tras sumar extras) */}
                 <div className="pt-2 border-t border-primary/25 flex items-center justify-between gap-2">
                   <div className="min-w-0">
-                    <span className="block text-[9px] font-extrabold uppercase tracking-wider text-secondary">
-                      Total actualizado ({guests} pers. • {preferredDay})
-                    </span>
                     <span className="text-sm font-black text-primary">
                       ${budget.toLocaleString('es-MX')} MXN
                     </span>
                     {budget - basePackageBudget > 0 && (
                       <span className="ml-1 text-[10px] font-bold text-green-400">
-                        (incl. +${(budget - basePackageBudget).toLocaleString('es-MX')} extras)
+                        (+${(budget - basePackageBudget).toLocaleString('es-MX')} extras)
                       </span>
                     )}
                   </div>
@@ -2070,138 +1836,72 @@ export default function Precotizador() {
                     onClick={handleWhatsApp}
                     className="px-3 py-2 min-h-[40px] rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] text-slate-950 font-black text-[11px] uppercase tracking-wider flex items-center gap-1 shadow-sm cursor-pointer shrink-0 active:scale-95 transition-transform"
                   >
-                    <span className="pointer-events-none">Enviar a WhatsApp →</span>
+                    <span className="pointer-events-none">WhatsApp →</span>
                   </button>
                 </div>
               </div>
 
-              {/* Opción de Agendar Recorrido Presencial para este Fin de Semana */}
-              <button
-                type="button"
-                onClick={() => setWantsTour((prev) => !prev)}
-                className="mt-3 w-full p-2.5 rounded-xl bg-primary/10 border border-primary/30 flex items-center justify-between gap-2 text-left cursor-pointer"
-              >
-                <div className="flex items-center gap-2 pointer-events-none">
+              {/* Visita guiada + Galería en una sola fila limpia */}
+              <div className="mt-2.5 grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <button
+                  type="button"
+                  onClick={() => setWantsTour((prev) => !prev)}
+                  className="p-2.5 min-h-[42px] rounded-xl bg-primary/10 border border-primary/30 flex items-center justify-center gap-1.5 text-left cursor-pointer"
+                >
                   <span
                     data-ux-decorative="true"
-                    className="material-symbols-outlined text-primary text-lg"
+                    className="material-symbols-outlined text-primary text-base pointer-events-none"
                   >
                     {wantsTour ? 'check_box' : 'check_box_outline_blank'}
                   </span>
-                  <span className="text-[11px] text-on-surface font-medium">
-                    Quiero agendar visita guiada a los <strong>Salones Diamante y Platino</strong> (sin compromiso)
+                  <span className="text-[11px] text-on-surface font-semibold pointer-events-none">
+                    Agendar visita guiada
                   </span>
-                </div>
-              </button>
+                </button>
 
-              {/* Puente Directo a la Galería desde Paso 4 sin perder la cotización */}
-              <button
-                type="button"
-                onClick={() => {
-                  trackEvent('gallery_interaction', 'precotizador_step4_to_galeria', {
-                    section: 'precotizador',
-                    step_number: 4,
-                    guests_range: getGuestsBucket(guests),
-                    package_name: `Paquete ${packageType}`,
-                    event_kind: eventKind,
-                    preferred_day: preferredDay,
-                    extra: { exact_guests: guests, estimated_budget: budget },
-                  });
-                  document.getElementById('galeria')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                }}
-                className="mt-2 w-full py-2 px-3 rounded-xl bg-surface-container-low hover:bg-surface-container-high border border-outline-variant/40 text-xs font-bold text-on-surface flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
-              >
-                <span data-ux-decorative="true" className="material-symbols-outlined text-primary text-base pointer-events-none">
-                  photo_library
-                </span>
-                <span className="pointer-events-none">
-                  Ver fotos de Salones Diamante y Platino (tu cotización se conserva) ↓
-                </span>
-              </button>
-            </div>
-
-            {/* Indicador de Biorritmo Operativo (Respuesta inmediata mediodía/fines de semana y planeación nocturna) */}
-            <div className="flex items-center justify-center gap-1.5 text-[11px] text-green-400 font-semibold">
-              <span className="w-2 h-2 rounded-full bg-green-400 animate-ping"></span>
-              <span>
-                Atención inmediata en WhatsApp • Recibe cotización formal en PDF al instante
-              </span>
-            </div>
-
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={handleWhatsApp}
-              className="w-full min-h-[54px] bg-[#25D366] text-white font-bold py-4 px-6 rounded-2xl hover:bg-[#1EBE5D] active:scale-[0.99] transition-all uppercase tracking-wider text-sm shadow-xl flex items-center justify-center gap-2.5 cursor-pointer"
-            >
-              <span data-ux-decorative="true" className="material-symbols-outlined text-xl pointer-events-none">
-                forum
-              </span>
-              <span className="pointer-events-none">
-                Recibir Cotización y Disponibilidad en WhatsApp
-              </span>
-            </a>
-
-            <button
-              type="button"
-              onClick={handleCopyQuote}
-              className="w-full min-h-[42px] bg-surface-container-highest/90 border border-outline-variant/60 hover:border-primary/60 text-on-surface font-semibold py-2.5 px-4 rounded-xl transition-all text-xs flex items-center justify-center gap-2 cursor-pointer"
-            >
-              <span
-                data-ux-decorative="true"
-                className="material-symbols-outlined text-base text-primary pointer-events-none"
-              >
-                {copiedQuote ? 'check_circle' : 'content_copy'}
-              </span>
-              <span className="pointer-events-none">
-                {copiedQuote
-                  ? '¡Cotización copiada al portapapeles!'
-                  : `Copiar resumen de cotización ($${budget.toLocaleString('es-MX')} MXN)`}
-              </span>
-            </button>
-
-            <div className="flex items-center justify-center gap-6 pt-1">
-              <button
-                type="button"
-                onClick={() => handleBackStep(3)}
-                className="text-xs font-bold text-secondary hover:text-primary transition-colors uppercase tracking-wider cursor-pointer"
-              >
-                <span className="pointer-events-none">← Editar Extras / Combo VIP</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => handleBackStep(2)}
-                className="text-xs font-bold text-secondary hover:text-primary transition-colors uppercase tracking-wider cursor-pointer"
-              >
-                <span className="pointer-events-none">Cambiar Temporada</span>
-              </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    trackEvent('gallery_interaction', 'precotizador_step4_to_galeria', {
+                      section: 'precotizador',
+                      step_number: 4,
+                      guests_range: getGuestsBucket(guests),
+                      package_name: `Paquete ${packageType}`,
+                      event_kind: eventKind,
+                      preferred_day: preferredDay,
+                      extra: { exact_guests: guests, estimated_budget: budget },
+                    });
+                    document.getElementById('galeria')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                  }}
+                  className="p-2.5 min-h-[42px] rounded-xl bg-surface-container-low hover:bg-surface-container-high border border-outline-variant/40 text-[11px] font-bold text-on-surface flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                >
+                  <span data-ux-decorative="true" className="material-symbols-outlined text-primary text-base pointer-events-none">
+                    photo_library
+                  </span>
+                  <span className="pointer-events-none">Ver fotos de salones ↓</span>
+                </button>
+              </div>
             </div>
           </div>
         )}
       </div>
 
-      {/* Pie de Ubicación y Confianza Copiable + Google Maps en 1 Clic (Atiende doble tap en precotizador_copy_location de ses_v4xg6_gjo8cb6z) */}
-      <div className="relative z-10 mt-4 pt-3 border-t border-outline-variant/30 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] text-secondary">
-        <div className="flex items-center gap-1.5">
-          <span data-ux-decorative="true" className="material-symbols-outlined text-primary text-sm pointer-events-none">
-            location_on
-          </span>
-          <span>
-            <strong className="text-on-surface">Calle Norte 84 #6507</strong>, San Pedro el Chico, GAM, CDMX • ★ 4.9 Google
-          </span>
-        </div>
+      {/* Pie Compacto de Ubicación + Mapa */}
+      <div className="relative z-10 mt-3.5 pt-3 border-t border-outline-variant/30 flex items-center justify-between gap-2 text-[11px] text-secondary">
+        <span className="truncate">
+          📍 <strong className="text-on-surface">Norte 84 #6507, GAM</strong> • ★ 4.9
+        </span>
         <div className="flex items-center gap-1.5 shrink-0">
           <button
             type="button"
             onClick={handleCopyLocation}
-            className="flex-1 sm:flex-initial min-h-[34px] inline-flex items-center justify-center gap-1 px-2.5 py-1 rounded-lg bg-surface-container-low hover:bg-surface-container-high border border-outline-variant/40 text-on-surface font-semibold text-[11px] transition-colors cursor-pointer"
+            className="min-h-[34px] inline-flex items-center justify-center gap-1 px-2.5 py-1 rounded-lg bg-surface-container-low hover:bg-surface-container-high border border-outline-variant/40 text-on-surface font-semibold text-[11px] transition-colors cursor-pointer"
           >
             <span data-ux-decorative="true" className="material-symbols-outlined text-xs text-primary pointer-events-none">
               {copiedLocation ? 'check_circle' : 'content_copy'}
             </span>
             <span className="pointer-events-none">
-              {copiedLocation ? '¡Copiada!' : 'Copiar Dirección'}
+              {copiedLocation ? '¡Copiada!' : 'Copiar'}
             </span>
           </button>
           <a
@@ -2215,12 +1915,12 @@ export default function Precotizador() {
                 guests_range: getGuestsBucket(guests),
               })
             }
-            className="flex-1 sm:flex-initial min-h-[34px] inline-flex items-center justify-center gap-1 px-2.5 py-1 rounded-lg bg-primary/15 hover:bg-primary hover:text-on-primary border border-primary/30 text-primary font-bold text-[11px] transition-colors cursor-pointer"
+            className="min-h-[34px] inline-flex items-center justify-center gap-1 px-2.5 py-1 rounded-lg bg-primary/15 hover:bg-primary hover:text-on-primary border border-primary/30 text-primary font-bold text-[11px] transition-colors cursor-pointer"
           >
             <span data-ux-decorative="true" className="material-symbols-outlined text-xs pointer-events-none">
               map
             </span>
-            <span className="pointer-events-none">Abrir Mapa</span>
+            <span className="pointer-events-none">Mapa</span>
           </a>
         </div>
       </div>
